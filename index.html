@@ -370,11 +370,11 @@
         <div class="flex items-center gap-2">
           <div class="bg-slate-950/70 rounded-xl px-2.5 py-1.5 border border-slate-800/90 flex items-center gap-1.5">
             <span class="text-[10px] text-slate-400">SEO 工具</span>
-            <span id="hudToolsCount" class="font-cyber text-xs font-bold text-cyan-300 tabular-nums">5</span>
+            <span id="hudToolsCount" class="font-cyber text-xs font-bold text-cyan-300 tabular-nums">0</span>
           </div>
           <div class="bg-slate-950/70 rounded-xl px-2.5 py-1.5 border border-slate-800/90 flex items-center gap-1.5">
-            <span class="text-[10px] text-slate-400">月訪客</span>
-            <span id="hudVisitorsCount" class="font-cyber text-xs font-bold text-pink-300 tabular-nums">128</span>
+            <span class="text-[10px] text-slate-400">真實訪客</span>
+            <span id="hudVisitorsCount" class="font-cyber text-xs font-bold text-pink-300 tabular-nums">0</span>
           </div>
         </div>
       </div>
@@ -813,11 +813,11 @@
           <!-- Metric Mini Boxes -->
           <rect x="12" y="38" width="108" height="42" rx="8" fill="rgba(15,23,42,0.8)" stroke="#1e293b" />
           <text x="20" y="53" font-size="9.5" fill="#94a3b8">已上線微工具</text>
-          <text id="mcToolsCount" x="20" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#38bdf8">5 頁</text>
+          <text id="mcToolsCount" x="20" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#38bdf8">0 頁</text>
 
           <rect x="128" y="38" width="108" height="42" rx="8" fill="rgba(15,23,42,0.8)" stroke="#1e293b" />
-          <text x="136" y="53" font-size="9.5" fill="#94a3b8">每月自然訪客</text>
-          <text id="mcVisitorsCount" x="136" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#f472b6">128</text>
+          <text x="136" y="53" font-size="9.5" fill="#94a3b8">真實累積訪客</text>
+          <text id="mcVisitorsCount" x="136" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#f472b6">0</text>
 
           <!-- Animated SVG Sparkline Area -->
           <rect x="12" y="90" width="224" height="94" rx="8" fill="rgba(6,10,24,0.85)" stroke="#1e293b" />
@@ -1633,17 +1633,18 @@
       day: 1,
       revenue: 0.00,
       goal: 20.00,
-      toolsCount: 5,
-      visitors: 128,
-      progressPct: 68,
-      activeMission: '自動部署 Freelancer 微工具矩陣',
-      sparkData: [42, 56, 52, 74, 82, 108, 128],
+      toolsCount: 0,
+      visitors: 0,
+      progressPct: 10,
+      activeMission: '等待 CEO 批核首批任務',
+      sparkData: [0, 0, 0, 0, 0, 0, 0],
       nextIssueId: 104,
       dockTab: 'approvals',
       dockCollapsed: false,
       activeDrawerId: null,
       goalHit: false,
       apiKey: localStorage.getItem('gcorp_gemini_api_key') || '',
+      resolvedApprovalIds: JSON.parse(localStorage.getItem('gcorp_resolved_approvals') || '[]'),
       isChatting: false,
       githubSynced: false,
       meetingLogs: [
@@ -2157,18 +2158,43 @@
         if (typeof data.goal === 'number') state.goal = data.goal;
         if (typeof data.toolsCount === 'number') state.toolsCount = data.toolsCount;
         if (typeof data.visitors === 'number') state.visitors = data.visitors;
+        if (Array.isArray(data.sparkData) && data.sparkData.length >= 2) {
+          state.sparkData = data.sparkData;
+        } else {
+          state.sparkData = [0, 0, 0, 0, 0, 0, state.visitors];
+        }
         if (data.activeMission) state.activeMission = data.activeMission;
         if (Array.isArray(data.meeting_logs) && data.meeting_logs.length > 0) {
           state.meetingLogs = data.meeting_logs;
         }
         if (Array.isArray(data.approvals)) {
           approvals.length = 0;
-          data.approvals.forEach((item) => approvals.push(item));
+          data.approvals
+            .filter((item) => !state.resolvedApprovalIds.includes(item.id))
+            .forEach((item) => approvals.push(item));
         }
+
+        // 若有設定免費 GoatCounter 網站代號，直接拉取 100% 真實瀏覽人次
+        if (data.goatcounter_site) {
+          try {
+            const gcRes = await fetch(`https://${data.goatcounter_site}.goatcounter.com/counter//.json`);
+            if (gcRes.ok) {
+              const gcData = await gcRes.json();
+              const realCount = parseInt(String(gcData.count || '0').replace(/,/g, ''), 10);
+              if (!Number.isNaN(realCount)) {
+                state.visitors = realCount;
+                state.sparkData[state.sparkData.length - 1] = realCount;
+              }
+            }
+          } catch (_) {
+            // 忽略第三方統計暫時超時，維持 company_state.json 真實數字
+          }
+        }
+
         state.githubSynced = true;
         const syncEl = document.getElementById('syncStatusText');
         if (syncEl) {
-          syncEl.textContent = `🟢 已同步 (${data.last_updated || 'GitHub'})`;
+          syncEl.textContent = `🟢 真實數據已同步 (${data.last_updated || 'GitHub'})`;
           syncEl.className = 'text-cyan-300 font-semibold';
         }
         renderAll();
@@ -2396,6 +2422,68 @@ CEO Fulvia 剛剛發言：「${userPrompt}」
         btn.disabled = false;
         btn.textContent = '💬 發言並叫 4 隻貓輪流討論';
       }
+    }
+
+    // 觸發指定貓咪公仔高速狂打字動畫
+    function triggerTypingBurst(agentId, duration = 1600) {
+      const zoneEl = document.getElementById(`zone-${agentId}`);
+      if (!zoneEl) return;
+      zoneEl.classList.add('state-burst');
+      setTimeout(() => {
+        zoneEl.classList.remove('state-burst');
+      }, duration);
+    }
+
+    // CEO 批核 / 駁回處理（附流暢退場動畫、發光脈衝與本機持久化紀錄）
+    function resolveApproval(id, isApproved) {
+      const idx = approvals.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+      const item = approvals[idx];
+
+      if (isApproved) {
+        sfx.approve();
+      } else {
+        sfx.reject();
+      }
+
+      const cardEl = document.getElementById(`dock-card-${id}`);
+      if (cardEl) cardEl.classList.add('card-exiting');
+
+      // 記低已處理單號，Refresh 網頁後唔會再重複彈出
+      if (!state.resolvedApprovalIds.includes(id)) {
+        state.resolvedApprovalIds.push(id);
+        localStorage.setItem('gcorp_resolved_approvals', JSON.stringify(state.resolvedApprovalIds));
+      }
+
+      setTimeout(() => {
+        const currentIdx = approvals.findIndex((a) => a.id === id);
+        if (currentIdx !== -1) approvals.splice(currentIdx, 1);
+
+        const ag = agents[item.agentId];
+        if (ag) {
+          const stillHasPending = approvals.some((a) => a.agentId === item.agentId);
+          ag.status = stillHasPending ? 'approval' : (isApproved ? 'working' : 'idle');
+          if (isApproved) {
+            ag.tasksDone += 1;
+            ag.currentTask = `已獲 CEO 批核執行：${item.title}`;
+            state.activeMission = item.title;
+            state.progressPct = Math.min(100, state.progressPct + 15);
+            spawnDataPulse(item.agentId, 3, false);
+            triggerTypingBurst(item.agentId, 2000);
+          }
+        }
+
+        if (isApproved) {
+          pushExecLog('#10b981', `[已批核 #${item.id}] ${item.title}`);
+          showToast(`✅ 已批核 #${item.id}，${ag ? ag.name : '團隊'} 立即開工！`, 'emerald');
+        } else {
+          pushExecLog('#f43f5e', `[已駁回 #${item.id}] ${item.title}`);
+          showToast(`✕ 已駁回 #${item.id}，已通知團隊重新規劃`, 'amber');
+        }
+
+        renderAll();
+        if (state.activeDrawerId) populateInspector(state.activeDrawerId);
+      }, 240);
     }
 
     function simulateDay() {
