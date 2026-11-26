@@ -5,7 +5,7 @@ from datetime import datetime, timezone, timedelta
 from google import genai
 
 STATE_PATH = "data/company_state.json"
-MODELS_TO_TRY = ["gemini-2.5-flash-lite", "gemini-2.5-flash"]
+MODELS_TO_TRY = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]
 
 CATS = [
     {
