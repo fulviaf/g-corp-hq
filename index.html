@@ -373,7 +373,7 @@
             <span id="hudToolsCount" class="font-cyber text-xs font-bold text-cyan-300 tabular-nums">0</span>
           </div>
           <div class="bg-slate-950/70 rounded-xl px-2.5 py-1.5 border border-slate-800/90 flex items-center gap-1.5">
-            <span class="text-[10px] text-slate-400">真實訪客</span>
+            <span class="text-[10px] text-slate-400">已批核提案</span>
             <span id="hudVisitorsCount" class="font-cyber text-xs font-bold text-pink-300 tabular-nums">0</span>
           </div>
         </div>
@@ -816,8 +816,8 @@
           <text id="mcToolsCount" x="20" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#38bdf8">0 頁</text>
 
           <rect x="128" y="38" width="108" height="42" rx="8" fill="rgba(15,23,42,0.8)" stroke="#1e293b" />
-          <text x="136" y="53" font-size="9.5" fill="#94a3b8">真實累積訪客</text>
-          <text id="mcVisitorsCount" x="136" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#f472b6">0</text>
+          <text x="136" y="53" font-size="9.5" fill="#94a3b8">已批核提案數</text>
+          <text id="mcVisitorsCount" x="136" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#f472b6">0 項</text>
 
           <!-- Animated SVG Sparkline Area -->
           <rect x="12" y="90" width="224" height="94" rx="8" fill="rgba(6,10,24,0.85)" stroke="#1e293b" />
@@ -2040,8 +2040,9 @@
 
       const hudTools = document.getElementById('hudToolsCount');
       const hudVisitors = document.getElementById('hudVisitorsCount');
+      const approvedCount = Math.max(state.visitors, state.resolvedApprovalIds.length);
       if (hudTools) hudTools.textContent = `${state.toolsCount}`;
-      if (hudVisitors) hudVisitors.textContent = state.visitors.toLocaleString();
+      if (hudVisitors) hudVisitors.textContent = `${approvedCount}`;
 
       // Giant Center Screen
       document.getElementById('mcMissionTitle').textContent = state.activeMission;
@@ -2052,9 +2053,9 @@
 
       // Giant Right Screen (Analytics + Sparkline)
       document.getElementById('mcToolsCount').textContent = `${state.toolsCount} 頁`;
-      document.getElementById('mcVisitorsCount').textContent = state.visitors.toLocaleString();
+      document.getElementById('mcVisitorsCount').textContent = `${approvedCount} 項`;
 
-      const maxVal = Math.max(...state.sparkData, 100);
+      const maxVal = Math.max(...state.sparkData, approvedCount, 5);
       const pts = state.sparkData.map((v, i) => {
         const x = 20 + (i / (state.sparkData.length - 1)) * 206;
         const y = 172 - (v / maxVal) * 66;
@@ -2157,38 +2158,19 @@
         if (typeof data.revenue === 'number') state.revenue = data.revenue;
         if (typeof data.goal === 'number') state.goal = data.goal;
         if (typeof data.toolsCount === 'number') state.toolsCount = data.toolsCount;
-        if (typeof data.visitors === 'number') state.visitors = data.visitors;
+        const syncedApproved = Math.max(
+          typeof data.approvedCount === 'number' ? data.approvedCount : 0,
+          state.resolvedApprovalIds.length
+        );
+        state.visitors = syncedApproved;
         if (Array.isArray(data.sparkData) && data.sparkData.length >= 2) {
           state.sparkData = data.sparkData;
         } else {
-          state.sparkData = [0, 0, 0, 0, 0, 0, state.visitors];
+          state.sparkData = [0, 0, 0, 0, 0, 0, syncedApproved];
         }
         if (data.activeMission) state.activeMission = data.activeMission;
         if (Array.isArray(data.meeting_logs) && data.meeting_logs.length > 0) {
           state.meetingLogs = data.meeting_logs;
-        }
-        if (Array.isArray(data.approvals)) {
-          approvals.length = 0;
-          data.approvals
-            .filter((item) => !state.resolvedApprovalIds.includes(item.id))
-            .forEach((item) => approvals.push(item));
-        }
-
-        // 若有設定免費 GoatCounter 網站代號，直接拉取 100% 真實瀏覽人次
-        if (data.goatcounter_site) {
-          try {
-            const gcRes = await fetch(`https://${data.goatcounter_site}.goatcounter.com/counter//.json`);
-            if (gcRes.ok) {
-              const gcData = await gcRes.json();
-              const realCount = parseInt(String(gcData.count || '0').replace(/,/g, ''), 10);
-              if (!Number.isNaN(realCount)) {
-                state.visitors = realCount;
-                state.sparkData[state.sparkData.length - 1] = realCount;
-              }
-            }
-          } catch (_) {
-            // 忽略第三方統計暫時超時，維持 company_state.json 真實數字
-          }
         }
 
         state.githubSynced = true;
@@ -2474,6 +2456,8 @@ CEO Fulvia 剛剛發言：「${userPrompt}」
         }
 
         if (isApproved) {
+          state.visitors = Math.max(state.visitors + 1, state.resolvedApprovalIds.length);
+          state.sparkData = [...state.sparkData.slice(1), state.visitors];
           pushExecLog('#10b981', `[已批核 #${item.id}] ${item.title}`);
           showToast(`✅ 已批核 #${item.id}，${ag ? ag.name : '團隊'} 立即開工！`, 'emerald');
         } else {
@@ -2499,11 +2483,9 @@ CEO Fulvia 剛剛發言：「${userPrompt}」
       });
 
       const addedTools = Math.random() < 0.65 ? 1 : 2;
-      const addedVisitors = Math.floor(Math.random() * 95) + 52;
       state.toolsCount += addedTools;
-      state.visitors += addedVisitors;
       state.progressPct = state.progressPct >= 96 ? 45 : Math.min(100, state.progressPct + 12);
-      state.sparkData = [...state.sparkData.slice(1), state.visitors];
+      state.sparkData = [...state.sparkData.slice(1), Math.max(state.visitors, state.resolvedApprovalIds.length)];
 
       ['strategy', 'tech', 'marketing', 'qa'].forEach((id) => {
         const hasPending = approvals.some((a) => a.agentId === id);
@@ -2511,6 +2493,8 @@ CEO Fulvia 剛剛發言：「${userPrompt}」
         agents[id].tasksDone += 1;
       });
 
+      pushExecLog('#06b6d4', `[Day ${state.day}] Earl Earl 自動部署 +${addedTools} 個微工具`);
+      pushExecLog('#10b981', `[Day ${state.day}] 累計已批核提案 ${Math.max(state.visitors, state.resolvedApprovalIds.length)} 項`);
       pushExecLog('#06b6d4', `[Day ${state.day}] Earl Earl 自動部署 +${addedTools} 個微工具`);
       pushExecLog('#10b981', `[Day ${state.day}] 訪客升至 ${state.visitors.toLocaleString()} 人`);
 
