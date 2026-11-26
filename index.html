@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G-CORP AI HQ — 賽博電競風虛擬辦公室</title>
+
+  <!-- Fonts: Inter + Orbitron (Cyber HUD numerals) + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            cyber: ['"Orbitron"', '"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #050712;
+      --glass-dark: rgba(10, 14, 29, 0.78);
+      --glass-border: rgba(148, 163, 184, 0.22);
+      --neon-amber: #f59e0b;
+      --neon-cyan: #06b6d4;
+      --neon-emerald: #10b981;
+      --neon-purple: #a855f7;
+      --neon-pink: #ec4899;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-void);
+      color: #f1f5f9;
+      font-family: "Inter", "Noto Sans TC", -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dark Cyber Frosted Glass Surfaces */
+    .cyber-glass {
+      background: linear-gradient(160deg, rgba(16, 22, 44, 0.84) 0%, rgba(8, 11, 24, 0.9) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .cyber-card {
+      background: linear-gradient(145deg, rgba(22, 30, 58, 0.76) 0%, rgba(12, 16, 34, 0.86) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cyber-card:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 8px 26px rgba(6, 182, 212, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* Neon Glow Primary Button */
+    .btn-neon-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 52%, #ec4899 100%);
+      background-size: 180% 180%;
+      color: #ffffff;
+      box-shadow:
+        0 0 20px rgba(6, 182, 212, 0.42),
+        0 0 36px rgba(236, 72, 153, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background-position 0.35s ease;
+    }
+    .btn-neon-primary:hover {
+      background-position: 100% 50%;
+      box-shadow:
+        0 0 26px rgba(6, 182, 212, 0.62),
+        0 0 46px rgba(236, 72, 153, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .btn-neon-primary:active {
+      transform: scale(0.96);
+    }
+
+    /* Stage Backdrop Radial Ambient Glow */
+    .stage-wrapper {
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 42%, rgba(30, 27, 75, 0.55) 0%, rgba(5, 7, 18, 0.96) 72%),
+        radial-gradient(circle at 18% 60%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 60%, rgba(168, 85, 247, 0.1) 0%, transparent 45%),
+        #050712;
+    }
+
+    /* Interactive Chibi Workstation Hover & Elevation */
+    .zone-interactive {
+      cursor: pointer;
+    }
+    .zone-interactive .chibi-rig {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    .zone-interactive:hover .chibi-rig {
+      transform: translateY(-7px) scale(1.035);
+    }
+    .zone-interactive .hover-ring {
+      opacity: 0.45;
+      transition: opacity 0.3s ease, stroke-width 0.3s ease;
+    }
+    .zone-interactive:hover .hover-ring {
+      opacity: 1;
+      stroke-width: 4;
+    }
+    .zone-interactive .nameplate-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .zone-interactive:hover .nameplate-hover {
+      transform: translateY(-5px) scale(1.06);
+    }
+
+    /* =================================================================== */
+    /* CHIBI CHARACTER ANIMATIONS (Breathing, Blinking, Typing, Ear Twitch)*/
+    /* =================================================================== */
+    @keyframes chibiBreathe {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-2.6px) scaleY(1.015); }
+    }
+    .anim-breathe {
+      animation: chibiBreathe 2.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    .anim-breathe-fast {
+      animation: chibiBreathe 1.45s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    @keyframes chibiBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.08); }
+    }
+    .chibi-eyes-blink {
+      animation: chibiBlink 4.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .blink-delay-1 { animation-delay: 0.9s; }
+    .blink-delay-2 { animation-delay: 2.1s; }
+    .blink-delay-3 { animation-delay: 3.3s; }
+    .blink-delay-4 { animation-delay: 1.5s; }
+
+    @keyframes pawTapLeft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4.5px) rotate(-6deg); }
+    }
+    @keyframes pawTapRight {
+      0%, 100% { transform: translateY(-4px) rotate(5deg); }
+      50% { transform: translateY(0.5px) rotate(0deg); }
+    }
+    .state-working .paw-left {
+      animation: pawTapLeft 0.34s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .state-working .paw-right {
+      animation: pawTapRight 0.34s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .state-burst .paw-left {
+      animation: pawTapLeft 0.16s ease-in-out infinite !important;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .state-burst .paw-right {
+      animation: pawTapRight 0.16s ease-in-out infinite !important;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes earTwitch {
+      0%, 76%, 84%, 100% { transform: rotate(0deg); }
+      80% { transform: rotate(-9deg); }
+      82% { transform: rotate(5deg); }
+    }
+    .state-approval .ear-right {
+      animation: earTwitch 2.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: left bottom;
+    }
+    .state-approval .alert-badge {
+      display: block;
+      animation: floatAlert 1.5s ease-in-out infinite;
+    }
+    .alert-badge {
+      display: none;
+    }
+    @keyframes floatAlert {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Neon Sign Flicker & Ambient Steam / Holo Float */
+    @keyframes neonPulse {
+      0%, 100% { opacity: 0.96; }
+      48% { opacity: 0.88; }
+      50% { opacity: 0.72; }
+      52% { opacity: 0.96; }
+    }
+    .neon-flicker {
+      animation: neonPulse 5.4s ease-in-out infinite;
+    }
+
+    @keyframes holoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .holo-float {
+      animation: holoFloat 3.4s ease-in-out infinite;
+    }
+
+    /* Collapsible Left-Side Command & Approval Sidebar (Desktop Split-Screen / Mobile Overlay) */
+    .left-command-sidebar {
+      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.28s ease;
+    }
+    @media (max-width: 767px) {
+      .left-command-sidebar.collapsed {
+        transform: translateX(calc(-100% - 24px));
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+    @media (min-width: 768px) {
+      .left-command-sidebar {
+        margin: 6px 0 12px 12px;
+      }
+      .left-command-sidebar.collapsed {
+        width: 0px !important;
+        min-width: 0px !important;
+        margin-left: 0px !important;
+        opacity: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+    }
+
+    /* Vertical Floating Neon Edge-Handle when Sidebar is Collapsed */
+    .left-edge-handle {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, box-shadow 0.25s ease;
+      transform: translateX(-110%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .left-edge-handle.visible {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .left-edge-handle:hover {
+      box-shadow: 0 0 24px rgba(6, 182, 212, 0.45), 0 0 36px rgba(236, 72, 153, 0.22);
+      border-color: rgba(6, 182, 212, 0.7);
+    }
+    .vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.14em;
+    }
+
+    /* Side Inspection Drawer */
+    .drawer-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-sheet {
+      transform: translateX(104%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-overlay.open .drawer-sheet {
+      transform: translateX(0);
+    }
+
+    /* Card Exit Animation */
+    @keyframes cardOut {
+      to { opacity: 0; transform: translateX(24px) scale(0.95); }
+    }
+    .card-exiting {
+      animation: cardOut 0.26s ease forwards;
+    }
+
+    /* Floating Cyber Toast */
+    @keyframes toastAnim {
+      0% { opacity: 0; transform: translate(-50%, -14px) scale(0.95); }
+      14% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+      86% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -8px) scale(0.97); }
+    }
+    .cyber-toast {
+      animation: toastAnim 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Dark Cyber Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(6, 182, 212, 0.38); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(6, 182, 212, 0.65); }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden select-none">
+
+  <!-- =================================================================== -->
+  <!-- 1. TOP CYBERPUNK HUD HEADER BAR                                     -->
+  <!-- =================================================================== -->
+  <header class="relative z-40 shrink-0 px-3 pt-2.5 pb-1.5">
+    <div class="cyber-glass rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 border border-cyan-500/25">
+      <!-- Left: Brand Identity + Day Counter -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-pink-500 flex items-center justify-center font-cyber font-extrabold text-sm text-white shadow-[0_0_16px_rgba(6,182,212,0.5)]">GC</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-cyber font-extrabold text-sm tracking-wider text-white">G-CORP AI HQ</span>
+            <span id="hudDay" class="px-2 py-0.5 rounded-full text-[10px] font-cyber font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 tabular-nums">Day 1</span>
+          </div>
+          <div class="text-[10px] text-slate-400">CEO Fulvia · $0 全自動貓咪 AI 公司</div>
+        </div>
+      </div>
+
+      <!-- Center: Revenue Goal Progress + Quick KPI Pills -->
+      <div class="hidden md:flex items-center gap-3 flex-1 max-w-xl justify-center">
+        <div class="flex-1 max-w-[260px] bg-slate-950/70 rounded-xl px-3 py-1.5 border border-slate-800/90">
+          <div class="flex items-center justify-between text-[10px] mb-1">
+            <span class="text-slate-400 font-medium">本月變現目標</span>
+            <span id="hudRevText" class="font-cyber font-bold text-emerald-300 tabular-nums">$0.00 / $20.00</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+            <div id="hudRevBar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-amber-400 transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="bg-slate-950/70 rounded-xl px-2.5 py-1.5 border border-slate-800/90 flex items-center gap-1.5">
+            <span class="text-[10px] text-slate-400">SEO 工具</span>
+            <span id="hudToolsCount" class="font-cyber text-xs font-bold text-cyan-300 tabular-nums">5</span>
+          </div>
+          <div class="bg-slate-950/70 rounded-xl px-2.5 py-1.5 border border-slate-800/90 flex items-center gap-1.5">
+            <span class="text-[10px] text-slate-400">月訪客</span>
+            <span id="hudVisitorsCount" class="font-cyber text-xs font-bold text-pink-300 tabular-nums">128</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="simulateDay()" class="btn-neon-primary rounded-xl px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>⚡</span>
+          <span>模擬運作一日</span>
+        </button>
+        <button id="btnApiSettings" onclick="openSettingsModal()" class="h-9 px-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 flex items-center gap-1.5 text-xs font-bold text-slate-200 transition cursor-pointer" title="設定 Gemini API Key 連線">
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span>⚙️ 連線</span>
+        </button>
+        <button id="btnSound" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 flex items-center justify-center text-sm transition cursor-pointer" title="切換科幻音效" aria-label="切換科幻音效">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- 2. MAIN SPLIT-SCREEN WORKSPACE (LEFT SIDEBAR + 2.5D OFFICE STAGE)   -->
+  <!-- =================================================================== -->
+  <div class="relative flex-1 flex w-full overflow-hidden min-h-0">
+  <main id="officeStage" class="stage-wrapper relative flex-1 min-w-0 h-full overflow-hidden flex items-center justify-center md:order-2">
+
+    <!-- HTML5 Canvas: Ambient Neon Bokeh + Light Rays + Floor Data Packets -->
+    <canvas id="fxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- High-Detail 2.5D Cyberpunk Office SVG Scene -->
+    <svg id="officeSvg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid meet" class="relative z-20 w-full h-full max-w-[1600px] block" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- ==================== GLOW & SHADOW FILTERS ==================== -->
+        <filter id="neonPinkGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" result="blur1" />
+          <feGaussianBlur stdDeviation="12" result="blur2" />
+          <feMerge>
+            <feMergeNode in="blur2" />
+            <feMergeNode in="blur1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="neonCyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="4.5" result="blur1" />
+          <feGaussianBlur stdDeviation="11" result="blur2" />
+          <feMerge>
+            <feMergeNode in="blur2" />
+            <feMergeNode in="blur1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="neonAmberGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="neonEmeraldGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="neonPurpleGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="softDrop" x="-25%" y="-25%" width="150%" height="160%">
+          <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#020617" flood-opacity="0.72" />
+        </filter>
+        <filter id="chibiRimAmber" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#f59e0b" flood-opacity="0.55" />
+        </filter>
+        <filter id="chibiRimCyan" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#06b6d4" flood-opacity="0.55" />
+        </filter>
+        <filter id="chibiRimEmerald" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#10b981" flood-opacity="0.55" />
+        </filter>
+        <filter id="chibiRimPurple" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="#a855f7" flood-opacity="0.58" />
+        </filter>
+        <filter id="chibiRimPink" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#ec4899" flood-opacity="0.6" />
+        </filter>
+
+        <!-- ==================== ENVIRONMENT GRADIENTS ==================== -->
+        <linearGradient id="skyNight" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#040614" />
+          <stop offset="48%" stop-color="#0f1535" />
+          <stop offset="100%" stop-color="#1c1138" />
+        </linearGradient>
+        <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0a1026" />
+          <stop offset="45%" stop-color="#060916" />
+          <stop offset="100%" stop-color="#03050c" />
+        </linearGradient>
+        <linearGradient id="wallLeftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#060917" />
+          <stop offset="100%" stop-color="#111834" />
+        </linearGradient>
+        <linearGradient id="wallRightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#111834" />
+          <stop offset="100%" stop-color="#060917" />
+        </linearGradient>
+        <linearGradient id="screenBg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0a142c" />
+          <stop offset="100%" stop-color="#040814" />
+        </linearGradient>
+        <linearGradient id="progGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#06b6d4" />
+          <stop offset="55%" stop-color="#10b981" />
+          <stop offset="100%" stop-color="#f59e0b" />
+        </linearGradient>
+        <linearGradient id="sparkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.0" />
+        </linearGradient>
+
+        <!-- Zone Reflection Pools -->
+        <radialGradient id="poolAmber" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34" />
+          <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="poolCyan" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34" />
+          <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="poolEmerald" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+          <stop offset="65%" stop-color="#10b981" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="poolPurple" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a855f7" stop-opacity="0.34" />
+          <stop offset="65%" stop-color="#a855f7" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="poolPink" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ec4899" stop-opacity="0.32" />
+          <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Desk & Chair Metallic Gradients -->
+        <linearGradient id="deskTop" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e293b" />
+          <stop offset="55%" stop-color="#0f172a" />
+          <stop offset="100%" stop-color="#090d1a" />
+        </linearGradient>
+        <linearGradient id="chairDark" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+
+        <!-- ==================== CHIBI 3D SHADING GRADIENTS ==================== -->
+        <!-- Mochi (Ginger Tabby Cat) -->
+        <radialGradient id="gingerFur" cx="38%" cy="30%" r="66%">
+          <stop offset="0%" stop-color="#fdba74" />
+          <stop offset="55%" stop-color="#f97316" />
+          <stop offset="100%" stop-color="#9a3412" />
+        </radialGradient>
+        <radialGradient id="creamFur" cx="45%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="70%" stop-color="#fef3c7" />
+          <stop offset="100%" stop-color="#e5d5b5" />
+        </radialGradient>
+        <!-- Earl Earl (White British Shorthair Cat) -->
+        <radialGradient id="bshFur" cx="38%" cy="28%" r="68%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="62%" stop-color="#f8fafc" />
+          <stop offset="100%" stop-color="#cbd5e1" />
+        </radialGradient>
+        <radialGradient id="bshCheek" cx="50%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="100%" stop-color="#e2e8f0" />
+        </radialGradient>
+        <!-- Grey Grey (American Shorthair Silver Tabby) -->
+        <radialGradient id="ashFur" cx="38%" cy="28%" r="66%">
+          <stop offset="0%" stop-color="#f1f5f9" />
+          <stop offset="55%" stop-color="#94a3b8" />
+          <stop offset="100%" stop-color="#475569" />
+        </radialGradient>
+        <!-- Yuki (Ragdoll Cat) -->
+        <radialGradient id="ragdollFur" cx="40%" cy="28%" r="68%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="65%" stop-color="#f8fafc" />
+          <stop offset="100%" stop-color="#cbd5e1" />
+        </radialGradient>
+        <radialGradient id="ragdollPoint" cx="50%" cy="40%" r="65%">
+          <stop offset="0%" stop-color="#78716c" />
+          <stop offset="60%" stop-color="#44403c" />
+          <stop offset="100%" stop-color="#292524" />
+        </radialGradient>
+        <!-- Human CEO (Skin, Hair & Cyber Shades) -->
+        <radialGradient id="humanSkin" cx="38%" cy="30%" r="66%">
+          <stop offset="0%" stop-color="#ffedd5" />
+          <stop offset="62%" stop-color="#fed7aa" />
+          <stop offset="100%" stop-color="#e2a882" />
+        </radialGradient>
+        <linearGradient id="humanHair" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="50%" stop-color="#0f172a" />
+          <stop offset="100%" stop-color="#1e1b4b" />
+        </linearGradient>
+        <linearGradient id="bossShades" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#06b6d4" />
+          <stop offset="48%" stop-color="#0f172a" />
+          <stop offset="100%" stop-color="#ec4899" />
+        </linearGradient>
+
+        <!-- Universal Chibi Eyes & Blush -->
+        <radialGradient id="blushGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fb7185" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="hoodieDark" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+      </defs>
+
+      <!-- =================================================================== -->
+      <!-- LAYER 1: CYBERPUNK CITY SKYLINE THROUGH PANORAMIC BACK WINDOWS      -->
+      <!-- =================================================================== -->
+      <rect x="0" y="0" width="1440" height="390" fill="url(#skyNight)" />
+
+      <!-- Distant City Silhouette & Glowing Skyscraper Windows -->
+      <g opacity="0.88">
+        <!-- Far Towers -->
+        <rect x="140" y="20" width="76" height="260" fill="#0b1029" />
+        <rect x="230" y="55" width="94" height="225" fill="#0d1433" />
+        <rect x="345" y="12" width="68" height="268" fill="#090e24" />
+        <rect x="435" y="42" width="110" height="238" fill="#0f1638" />
+        <rect x="890" y="32" width="98" height="248" fill="#0e1535" />
+        <rect x="1010" y="10" width="74" height="270" fill="#090e24" />
+        <rect x="1105" y="50" width="104" height="230" fill="#0d1433" />
+        <rect x="1225" y="24" width="84" height="256" fill="#0b1029" />
+
+        <!-- Neon City Window Stripes & Skyscraper Accents -->
+        <g fill="#06b6d4" opacity="0.55">
+          <rect x="154" y="44" width="12" height="4" /><rect x="176" y="44" width="24" height="4" />
+          <rect x="154" y="62" width="32" height="4" /><rect x="154" y="88" width="18" height="4" />
+          <rect x="248" y="76" width="54" height="3" /><rect x="248" y="92" width="38" height="3" />
+          <rect x="248" y="114" width="54" height="3" /><rect x="270" y="132" width="32" height="3" />
+          <rect x="910" y="56" width="46" height="3" /><rect x="910" y="78" width="62" height="3" />
+          <rect x="1124" y="74" width="58" height="3" /><rect x="1124" y="96" width="42" height="3" />
+        </g>
+        <g fill="#ec4899" opacity="0.62">
+          <rect x="360" y="34" width="36" height="4" /><rect x="360" y="52" width="22" height="4" />
+          <rect x="454" y="68" width="64" height="4" /><rect x="454" y="96" width="44" height="4" />
+          <rect x="1024" y="36" width="44" height="4" /><rect x="1024" y="60" width="28" height="4" />
+          <rect x="1244" y="54" width="42" height="4" /><rect x="1244" y="82" width="50" height="4" />
+        </g>
+        <g fill="#f59e0b" opacity="0.45">
+          <rect x="248" y="150" width="22" height="3" /><rect x="928" y="106" width="30" height="3" />
+          <rect x="1140" y="124" width="36" height="3" />
+        </g>
+        <!-- Diagonal Cyber Light Beams in Sky -->
+        <polygon points="310,280 410,0 455,0 345,280" fill="#06b6d4" opacity="0.06" />
+        <polygon points="1080,280 960,0 1005,0 1115,280" fill="#ec4899" opacity="0.07" />
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- LAYER 2: 2.5D ARCHITECTURE (ANGLED SIDE WALLS & GLOSSY FLOOR)       -->
+      <!-- =================================================================== -->
+      <!-- Left Angled Perspective Wall -->
+      <polygon points="0,0 235,148 235,455 0,680" fill="url(#wallLeftGrad)" stroke="#1e293b" stroke-width="2" />
+      <!-- Right Angled Perspective Wall -->
+      <polygon points="1440,0 1205,148 1205,455 1440,680" fill="url(#wallRightGrad)" stroke="#1e293b" stroke-width="2" />
+      <!-- Back Wall Structural Frame -->
+      <rect x="235" y="148" width="970" height="258" fill="#090e21" stroke="#1e293b" stroke-width="2" />
+
+      <!-- Glossy Perspective Dark Floor -->
+      <polygon points="235,406 1205,406 1440,680 1440,820 0,820 0,680" fill="url(#floorGrad)" />
+
+      <!-- Perspective Floor Grid Lines -->
+      <g stroke="#06b6d4" stroke-opacity="0.14" stroke-width="1.2">
+        <!-- Horizontal depth lines -->
+        <line x1="205" y1="440" x2="1235" y2="440" />
+        <line x1="168" y1="485" x2="1272" y2="485" />
+        <line x1="120" y1="542" x2="1320" y2="542" />
+        <line x1="62" y1="612" x2="1378" y2="612" />
+        <line x1="0" y1="700" x2="1440" y2="700" />
+        <!-- Converging radial perspective lines -->
+        <line x1="720" y1="406" x2="720" y2="820" />
+        <line x1="590" y1="406" x2="460" y2="820" />
+        <line x1="850" y1="406" x2="980" y2="820" />
+        <line x1="460" y1="406" x2="180" y2="820" />
+        <line x1="980" y1="406" x2="1260" y2="820" />
+        <line x1="335" y1="406" x2="0" y2="740" />
+        <line x1="1105" y1="406" x2="1440" y2="740" />
+      </g>
+
+      <!-- Floor Reflection Pools Under Each Zone -->
+      <ellipse cx="420" cy="522" rx="175" ry="62" fill="url(#poolAmber)" />
+      <ellipse cx="1020" cy="522" rx="175" ry="62" fill="url(#poolCyan)" />
+      <ellipse cx="345" cy="686" rx="195" ry="68" fill="url(#poolEmerald)" />
+      <ellipse cx="1095" cy="686" rx="195" ry="68" fill="url(#poolPurple)" />
+      <ellipse cx="720" cy="482" rx="140" ry="48" fill="url(#poolPink)" />
+
+      <!-- Glowing Floor Circuit Traces Connecting All 4 Zones to Mission Control -->
+      <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.62">
+        <!-- Zone A (Amber) -> Hub -> Screen -->
+        <path d="M 420 520 L 580 520 L 665 450 L 665 408" stroke="#f59e0b" filter="url(#neonAmberGlow)" />
+        <!-- Zone B (Cyan) -> Hub -> Screen -->
+        <path d="M 1020 520 L 860 520 L 775 450 L 775 408" stroke="#06b6d4" filter="url(#neonCyanGlow)" />
+        <!-- Zone C (Emerald) -> Hub -> Screen -->
+        <path d="M 345 680 L 555 680 L 685 570 L 685 408" stroke="#10b981" filter="url(#neonEmeraldGlow)" />
+        <!-- Zone D (Purple) -> Hub -> Screen -->
+        <path d="M 1095 680 L 885 680 L 755 570 L 755 408" stroke="#a855f7" filter="url(#neonPurpleGlow)" />
+      </g>
+
+      <!-- Central Holographic Floor Emblem: "GC // G-CORP HQ" -->
+      <g transform="translate(720, 622)">
+        <ellipse cx="0" cy="0" rx="108" ry="34" fill="rgba(6,182,212,0.06)" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="10 6" opacity="0.7" />
+        <ellipse cx="0" cy="0" rx="84" ry="25" fill="none" stroke="#ec4899" stroke-width="1.2" opacity="0.55" />
+        <text x="0" y="-2" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="22" font-weight="800" fill="#38bdf8" filter="url(#neonCyanGlow)" letter-spacing="3">GC</text>
+        <text x="0" y="15" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="9.5" font-weight="700" fill="#cbd5e1" letter-spacing="2.8" opacity="0.88">G-CORP HQ</text>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- LAYER 3: ANGLED NEON WALL SIGNS (LEFT & RIGHT CYBER WALLS)          -->
+      <!-- =================================================================== -->
+      <!-- LEFT WALL NEON SIGNS -->
+      <g class="neon-flicker">
+        <!-- Sign 1: "未來可期" Vertical Neon Box -->
+        <g transform="translate(52, 140) skewY(26)">
+          <rect x="0" y="0" width="54" height="196" rx="10" fill="rgba(15,23,42,0.72)" stroke="#ec4899" stroke-width="2.6" filter="url(#neonPinkGlow)" />
+          <text x="27" y="42" text-anchor="middle" font-size="25" font-weight="900" fill="#fbcfe8" filter="url(#neonPinkGlow)">未</text>
+          <text x="27" y="84" text-anchor="middle" font-size="25" font-weight="900" fill="#fbcfe8" filter="url(#neonPinkGlow)">來</text>
+          <text x="27" y="126" text-anchor="middle" font-size="25" font-weight="900" fill="#fbcfe8" filter="url(#neonPinkGlow)">可</text>
+          <text x="27" y="168" text-anchor="middle" font-size="25" font-weight="900" fill="#fbcfe8" filter="url(#neonPinkGlow)">期</text>
+        </g>
+
+        <!-- Sign 2: "$0 自動營運" Angled Cyan Neon Panel -->
+        <g transform="translate(128, 224) skewY(23)">
+          <rect x="0" y="0" width="84" height="118" rx="8" fill="rgba(6,182,212,0.1)" stroke="#06b6d4" stroke-width="2" filter="url(#neonCyanGlow)" />
+          <text x="42" y="34" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="18" font-weight="800" fill="#67e8f9" filter="url(#neonCyanGlow)">$0</text>
+          <text x="42" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#e0f2fe">自動</text>
+          <text x="42" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#e0f2fe">營運</text>
+          <line x1="16" y1="102" x2="68" y2="102" stroke="#f59e0b" stroke-width="2.5" />
+        </g>
+      </g>
+
+      <!-- RIGHT WALL NEON SIGNS -->
+      <g class="neon-flicker">
+        <!-- Sign 1: "效率至上" Vertical Neon Box -->
+        <g transform="translate(1254, 212) skewY(-24)">
+          <rect x="0" y="0" width="54" height="196" rx="10" fill="rgba(15,23,42,0.72)" stroke="#a855f7" stroke-width="2.6" filter="url(#neonPurpleGlow)" />
+          <text x="27" y="42" text-anchor="middle" font-size="25" font-weight="900" fill="#f3e8ff" filter="url(#neonPurpleGlow)">效</text>
+          <text x="27" y="84" text-anchor="middle" font-size="25" font-weight="900" fill="#f3e8ff" filter="url(#neonPurpleGlow)">率</text>
+          <text x="27" y="126" text-anchor="middle" font-size="25" font-weight="900" fill="#f3e8ff" filter="url(#neonPurpleGlow)">至</text>
+          <text x="27" y="168" text-anchor="middle" font-size="25" font-weight="900" fill="#f3e8ff" filter="url(#neonPurpleGlow)">上</text>
+        </g>
+
+        <!-- Sign 2: Glowing Pink Neon Cat Head Outline Logo "G-CORP" -->
+        <g transform="translate(1328, 178) skewY(-25)" filter="url(#neonPinkGlow)">
+          <!-- Cute Cat Head Neon Tube Outline -->
+          <path d="M 16 42 L 10 14 L 34 28 C 44 25 56 25 66 28 L 90 14 L 84 42 C 92 52 92 74 78 84 C 66 92 34 92 22 84 C 8 74 8 52 16 42 Z"
+                fill="rgba(236,72,153,0.08)" stroke="#f472b6" stroke-width="3.2" stroke-linejoin="round" />
+          <!-- Cute Neon Eyes & Whiskers -->
+          <path d="M 30 56 Q 36 48 42 56" fill="none" stroke="#fbcfe8" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 58 56 Q 64 48 70 56" fill="none" stroke="#fbcfe8" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M 46 66 L 50 70 L 54 66" fill="none" stroke="#67e8f9" stroke-width="2.4" stroke-linecap="round" />
+          <line x1="4" y1="62" x2="18" y2="64" stroke="#f472b6" stroke-width="2" />
+          <line x1="82" y1="64" x2="96" y2="62" stroke="#f472b6" stroke-width="2" />
+          <text x="50" y="114" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="14" font-weight="800" fill="#f472b6" letter-spacing="1.5">G-CORP</text>
+        </g>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- LAYER 4: GIANT CURVED 3-PANEL MISSION CONTROL SCREEN WALL           -->
+      <!-- =================================================================== -->
+      <!-- Floating Neon Header Above Giant Screen -->
+      <text x="720" y="132" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="30" font-weight="800" fill="#fbcfe8" filter="url(#neonPinkGlow)" letter-spacing="3">G-CORP AI HQ</text>
+
+      <!-- Main Screen Outer Metallic Frame -->
+      <g transform="translate(262, 162)" filter="url(#softDrop)">
+        <rect x="0" y="0" width="916" height="224" rx="18" fill="#070c1c" stroke="#1e293b" stroke-width="3" />
+        <!-- Neon Underglow Strip -->
+        <line x1="40" y1="224" x2="876" y2="224" stroke="#06b6d4" stroke-width="3" filter="url(#neonCyanGlow)" />
+
+        <!-- PANEL 1 (LEFT): 即時執行日誌 -->
+        <g transform="translate(14, 14)">
+          <rect x="0" y="0" width="248" height="196" rx="12" fill="url(#screenBg)" stroke="#1e3a5f" stroke-width="1.5" />
+          <rect x="0" y="0" width="248" height="28" rx="12" fill="rgba(6,182,212,0.12)" />
+          <circle cx="16" cy="14" r="3.5" fill="#10b981" class="led-beacon" />
+          <text x="28" y="18" font-size="11.5" font-weight="700" fill="#67e8f9">即時執行日誌 · LIVE LOG</text>
+          <!-- Dynamic Log Lines (populated via JS) -->
+          <g id="screenLogGroup" font-size="10.2" fill="#cbd5e1"></g>
+        </g>
+
+        <!-- PANEL 2 (CENTER): MISSION CONTROL -->
+        <g transform="translate(274, 14)">
+          <rect x="0" y="0" width="368" height="196" rx="12" fill="url(#screenBg)" stroke="#38bdf8" stroke-width="1.8" />
+          <!-- Top Bar -->
+          <rect x="14" y="12" width="32" height="22" rx="6" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.2" />
+          <text x="30" y="27" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="10.5" font-weight="800" fill="#fcd34d">MC</text>
+          <text x="56" y="22" font-family="Orbitron, sans-serif" font-size="12" font-weight="700" fill="#f8fafc" letter-spacing="1">MISSION CONTROL</text>
+          <!-- $0 API Online Badge -->
+          <rect x="258" y="12" width="96" height="20" rx="10" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1" />
+          <circle cx="270" cy="22" r="3" fill="#34d399" class="led-beacon" />
+          <text x="279" y="26" font-size="9.5" font-weight="700" fill="#6ee7b7">$0 API 在線</text>
+
+          <!-- Active Mission Title -->
+          <text x="16" y="56" font-size="10" font-weight="600" fill="#94a3b8">當前執行主線任務</text>
+          <text id="mcMissionTitle" x="16" y="79" font-size="15.5" font-weight="800" fill="#ffffff">自動部署 Freelancer 微工具矩陣</text>
+
+          <!-- Progress Bar -->
+          <text x="16" y="106" font-size="10" fill="#94a3b8">任務總體進度</text>
+          <text id="mcProgressPct" x="352" y="106" text-anchor="end" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="700" fill="#34d399">68%</text>
+          <rect x="16" y="114" width="336" height="10" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+          <rect id="mcProgressBar" x="16" y="114" width="228" height="10" rx="5" fill="url(#progGrad)" />
+
+          <!-- Live Revenue Counter Box -->
+          <rect x="16" y="138" width="336" height="44" rx="10" fill="rgba(15,23,42,0.85)" stroke="rgba(16,185,129,0.35)" stroke-width="1.2" />
+          <text x="28" y="156" font-size="10" fill="#94a3b8">本月自動變現收益（目標 $20.00）</text>
+          <text id="mcRevenueCounter" x="28" y="174" font-family="Orbitron, sans-serif" font-size="14.5" font-weight="800" fill="#34d399">$0.00 / $20.00 目標</text>
+          <text id="mcStatusBadge" x="340" y="166" text-anchor="end" font-size="10.5" font-weight="700" fill="#38bdf8">● 全自動巡航</text>
+        </g>
+
+        <!-- PANEL 3 (RIGHT): TRAFFIC & REVENUE SPARKLINE -->
+        <g transform="translate(654, 14)">
+          <rect x="0" y="0" width="248" height="196" rx="12" fill="url(#screenBg)" stroke="#1e3a5f" stroke-width="1.5" />
+          <rect x="0" y="0" width="248" height="28" rx="12" fill="rgba(168,85,247,0.14)" />
+          <text x="12" y="18" font-size="10.5" font-weight="700" fill="#e9d5ff">流量與工具矩陣</text>
+          <text x="236" y="18" text-anchor="end" font-family="Orbitron, sans-serif" font-size="8.5" font-weight="700" fill="#34d399">$0 API: 42ms</text>
+
+          <!-- Metric Mini Boxes -->
+          <rect x="12" y="38" width="108" height="42" rx="8" fill="rgba(15,23,42,0.8)" stroke="#1e293b" />
+          <text x="20" y="53" font-size="9.5" fill="#94a3b8">已上線微工具</text>
+          <text id="mcToolsCount" x="20" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#38bdf8">5 頁</text>
+
+          <rect x="128" y="38" width="108" height="42" rx="8" fill="rgba(15,23,42,0.8)" stroke="#1e293b" />
+          <text x="136" y="53" font-size="9.5" fill="#94a3b8">每月自然訪客</text>
+          <text id="mcVisitorsCount" x="136" y="72" font-family="Orbitron, sans-serif" font-size="15" font-weight="800" fill="#f472b6">128</text>
+
+          <!-- Animated SVG Sparkline Area -->
+          <rect x="12" y="90" width="224" height="94" rx="8" fill="rgba(6,10,24,0.85)" stroke="#1e293b" />
+          <line x1="20" y1="120" x2="228" y2="120" stroke="#1e293b" stroke-dasharray="3 3" />
+          <line x1="20" y1="150" x2="228" y2="150" stroke="#1e293b" stroke-dasharray="3 3" />
+          <path id="sparklineArea" d="M 20 172 L 55 162 L 90 166 L 125 148 L 160 142 L 195 126 L 226 112 L 226 178 L 20 178 Z" fill="url(#sparkFill)" />
+          <path id="sparklinePath" d="M 20 172 L 55 162 L 90 166 L 125 148 L 160 142 L 195 126 L 226 112" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonCyanGlow)" />
+          <circle id="sparklineDot" cx="226" cy="112" r="4.5" fill="#ffffff" stroke="#06b6d4" stroke-width="2.5" class="led-beacon" />
+        </g>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- LAYER 5: CENTER BACK THRONE — CEO BOSS CAT                          -->
+      <!-- =================================================================== -->
+      <g id="zone-ceo" class="zone-interactive" transform="translate(720, 468)" onclick="openInspector('ceo')">
+        <!-- Circular Pink/Cyan Platform -->
+        <ellipse class="hover-ring" cx="0" cy="24" rx="92" ry="28" fill="rgba(15,23,42,0.72)" stroke="#ec4899" stroke-width="2.4" filter="url(#neonPinkGlow)" />
+        <ellipse cx="0" cy="24" rx="74" ry="20" fill="none" stroke="#06b6d4" stroke-width="1.2" opacity="0.6" />
+
+        <!-- Executive Curved Cyber Desk (Back Facing Screen) -->
+        <g transform="translate(0, -10)" filter="url(#softDrop)">
+          <path d="M -64 -16 Q 0 -30 64 -16 L 56 6 Q 0 -4 -56 6 Z" fill="url(#deskTop)" stroke="#ec4899" stroke-width="1.6" />
+          <!-- Mini Hologram Console & Steaming Cyber Coffee Mug -->
+          <rect x="-26" y="-20" width="52" height="7" rx="3" fill="#06b6d4" opacity="0.7" />
+          <g transform="translate(36, -15)">
+            <rect x="-6" y="-6" width="12" height="12" rx="3" fill="#1e293b" stroke="#06b6d4" stroke-width="1.2" />
+            <path d="M 6 -3 C 10 -3 10 3 6 3" fill="none" stroke="#06b6d4" stroke-width="1.2" />
+            <path d="M -2 -9 Q -4 -14 -1 -18" fill="none" stroke="#67e8f9" stroke-width="1.4" stroke-linecap="round" class="steam-1" />
+            <path d="M 2 -10 Q 5 -15 2 -19" fill="none" stroke="#fbcfe8" stroke-width="1.4" stroke-linecap="round" class="steam-2" />
+          </g>
+        </g>
+
+        <!-- Luxury Neon Gaming Throne Chair -->
+        <g transform="translate(0, 8)">
+          <path d="M -26 -38 C -28 -52 28 -52 26 -38 L 22 14 L -22 14 Z" fill="url(#chairDark)" stroke="#ec4899" stroke-width="2" />
+          <path d="M -16 -38 L 16 -38 L 13 8 L -13 8 Z" fill="#0f172a" />
+          <line x1="-18" y1="-26" x2="-18" y2="2" stroke="#06b6d4" stroke-width="2" />
+          <line x1="18" y1="-26" x2="18" y2="2" stroke="#06b6d4" stroke-width="2" />
+        </g>
+
+        <!-- High-Detail Chibi CEO Boss Cat Figurine (Mounted by JS for shared portrait reuse) -->
+        <g id="chibi-mount-ceo" class="chibi-rig" transform="translate(0, 2) scale(0.76)" filter="url(#chibiRimPink)"></g>
+
+        <!-- Floating Nameplate -->
+        <g class="nameplate-hover" transform="translate(0, -64)">
+          <rect x="-58" y="-13" width="116" height="24" rx="12" fill="rgba(10,14,29,0.88)" stroke="#ec4899" stroke-width="1.4" />
+          <circle cx="-44" cy="-1" r="3.5" fill="#ec4899" class="led-beacon" />
+          <text x="5" y="3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fdf2f8">CEO Fulvia</text>
+        </g>
+      </g>
+
+      <!-- =================================================================== -->
+      <!-- LAYER 6: FOUR GLOWING E-SPORTS WORKSTATION ZONES (A, B, C, D)       -->
+      <!-- =================================================================== -->
+
+      <!-- ==================== ZONE A: 策略規劃單元 (MAYA - AMBER) ==================== -->
+      <g id="zone-strategy" class="zone-interactive state-working" transform="translate(410, 522)" onclick="openInspector('strategy')">
+        <!-- Glowing Circular Zone Platform -->
+        <ellipse class="hover-ring" cx="0" cy="22" rx="132" ry="44" fill="rgba(15,23,42,0.72)" stroke="#f59e0b" stroke-width="2.6" filter="url(#neonAmberGlow)" />
+        <ellipse cx="0" cy="22" rx="110" ry="34" fill="none" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8 6" opacity="0.55" />
+
+        <!-- Zone Signpost -->
+        <g transform="translate(-148, -56)">
+          <rect x="0" y="0" width="96" height="32" rx="8" fill="rgba(15,23,42,0.85)" stroke="#f59e0b" stroke-width="1.5" />
+          <text x="48" y="13" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="8.5" font-weight="700" fill="#fcd34d">ZONE A</text>
+          <text x="48" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">策略規劃單元</text>
+        </g>
+
+        <!-- 2.5D Curved Gaming Desk + Golden Holographic Strategy Charts + RGB PC Tower -->
+        <g filter="url(#softDrop)">
+          <!-- Mini RGB PC Tower -->
+          <rect x="74" y="-26" width="26" height="40" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4" />
+          <line x1="82" y1="-18" x2="82" y2="6" stroke="#fbbf24" stroke-width="2.5" filter="url(#neonAmberGlow)" />
+          <circle cx="91" cy="-12" r="4" fill="none" stroke="#f59e0b" stroke-width="1.6" />
+          <circle cx="91" cy="0" r="4" fill="none" stroke="#fbbf24" stroke-width="1.6" />
+
+          <!-- Curved Desk Surface -->
+          <path d="M -86 -8 Q 0 -30 86 -8 L 76 22 Q 0 5 -76 22 Z" fill="url(#deskTop)" stroke="#f59e0b" stroke-width="1.6" />
+          <!-- Curved Gaming Monitor -->
+          <path d="M -46 -44 Q 0 -54 46 -44 L 44 -14 Q 0 -22 -44 -14 Z" fill="#090f20" stroke="#fbbf24" stroke-width="1.6" />
+          <!-- Floating Golden Strategy Bar Charts -->
+          <g class="holo-float">
+            <rect x="-32" y="-34" width="8" height="12" rx="1.5" fill="#f59e0b" />
+            <rect x="-18" y="-40" width="8" height="18" rx="1.5" fill="#fbbf24" />
+            <rect x="-4" y="-36" width="8" height="14" rx="1.5" fill="#f59e0b" />
+            <rect x="10" y="-44" width="8" height="22" rx="1.5" fill="#fef08a" />
+            <polyline points="-32,-38 -14,-44 2,-39 18,-48 32,-42" fill="none" stroke="#fde047" stroke-width="1.8" />
+          </g>
+          <!-- Glowing RGB Keyboard on Desk -->
+          <rect x="-26" y="-4" width="52" height="11" rx="3" fill="#0f172a" stroke="#f59e0b" stroke-width="1.3" />
+          <line x1="-20" y1="1.5" x2="20" y2="1.5" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" />
+        </g>
+
+        <!-- Ergonomic Racing Chair Back -->
+        <path d="M -28 8 C -30 -18 30 -18 28 8 L 24 38 L -24 38 Z" fill="url(#chairDark)" stroke="#f59e0b" stroke-width="1.6" />
+
+        <!-- High-Detail Chibi Maya (Cyber Fox) Mount -->
+        <g id="chibi-mount-strategy" class="chibi-rig" transform="translate(0, 14) scale(0.84)" filter="url(#chibiRimAmber)"></g>
+
+        <!-- Floating Status Nameplate -->
+        <g id="plate-strategy" class="nameplate-hover" transform="translate(0, -76)"></g>
+      </g>
+
+      <!-- ==================== ZONE B: 能力裝配單元 (LEO - CYAN) ==================== -->
+      <g id="zone-tech" class="zone-interactive state-approval" transform="translate(1030, 522)" onclick="openInspector('tech')">
+        <ellipse class="hover-ring" cx="0" cy="22" rx="132" ry="44" fill="rgba(15,23,42,0.72)" stroke="#06b6d4" stroke-width="2.6" filter="url(#neonCyanGlow)" />
+        <ellipse cx="0" cy="22" rx="110" ry="34" fill="none" stroke="#67e8f9" stroke-width="1" stroke-dasharray="8 6" opacity="0.55" />
+
+        <!-- Zone Signpost -->
+        <g transform="translate(56, -56)">
+          <rect x="0" y="0" width="96" height="32" rx="8" fill="rgba(15,23,42,0.85)" stroke="#06b6d4" stroke-width="1.5" />
+          <text x="48" y="13" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="8.5" font-weight="700" fill="#67e8f9">ZONE B</text>
+          <text x="48" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">能力裝配單元</text>
+        </g>
+
+        <!-- Curved Dual-Monitor Gaming Desk + RGB PC Tower -->
+        <g filter="url(#softDrop)">
+          <rect x="-100" y="-26" width="26" height="40" rx="5" fill="#0f172a" stroke="#06b6d4" stroke-width="1.4" />
+          <line x1="-92" y1="-18" x2="-92" y2="6" stroke="#22d3ee" stroke-width="2.5" filter="url(#neonCyanGlow)" />
+          <circle cx="-83" cy="-12" r="4" fill="none" stroke="#06b6d4" stroke-width="1.6" />
+          <circle cx="-83" cy="0" r="4" fill="none" stroke="#38bdf8" stroke-width="1.6" />
+
+          <path d="M -86 -8 Q 0 -30 86 -8 L 76 22 Q 0 5 -76 22 Z" fill="url(#deskTop)" stroke="#06b6d4" stroke-width="1.6" />
+          <!-- Dual Monitors with Glowing Code Lines -->
+          <rect x="-56" y="-44" width="52" height="28" rx="4" fill="#081224" stroke="#22d3ee" stroke-width="1.5" />
+          <rect x="-49" y="-37" width="22" height="3" rx="1.5" fill="#34d399" />
+          <rect x="-49" y="-30" width="34" height="3" rx="1.5" fill="#38bdf8" />
+          <rect x="-43" y="-23" width="26" height="3" rx="1.5" fill="#c084fc" />
+
+          <rect x="4" y="-44" width="52" height="28" rx="4" fill="#081224" stroke="#22d3ee" stroke-width="1.5" />
+          <rect x="11" y="-37" width="30" height="3" rx="1.5" fill="#38bdf8" />
+          <rect x="11" y="-30" width="18" height="3" rx="1.5" fill="#fbbf24" />
+          <rect x="11" y="-23" width="36" height="3" rx="1.5" fill="#34d399" />
+
+          <!-- RGB Keyboard -->
+          <rect x="-26" y="-4" width="52" height="11" rx="3" fill="#0f172a" stroke="#06b6d4" stroke-width="1.3" />
+          <line x1="-20" y1="1.5" x2="20" y2="1.5" stroke="#67e8f9" stroke-width="2" stroke-dasharray="4 3" />
+        </g>
+
+        <path d="M -28 8 C -30 -18 30 -18 28 8 L 24 38 L -24 38 Z" fill="url(#chairDark)" stroke="#06b6d4" stroke-width="1.6" />
+
+        <!-- High-Detail Chibi Leo (British Shorthair Cyber Cat) Mount -->
+        <g id="chibi-mount-tech" class="chibi-rig" transform="translate(0, 14) scale(0.84)" filter="url(#chibiRimCyan)"></g>
+
+        <!-- Floating Status Nameplate -->
+        <g id="plate-tech" class="nameplate-hover" transform="translate(0, -76)"></g>
+      </g>
+
+      <!-- ==================== ZONE C: 協作推進單元 (CHLOE - EMERALD) ==================== -->
+      <g id="zone-marketing" class="zone-interactive state-approval" transform="translate(345, 680)" onclick="openInspector('marketing')">
+        <ellipse class="hover-ring" cx="0" cy="24" rx="146" ry="48" fill="rgba(15,23,42,0.75)" stroke="#10b981" stroke-width="2.8" filter="url(#neonEmeraldGlow)" />
+        <ellipse cx="0" cy="24" rx="122" ry="37" fill="none" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="8 6" opacity="0.55" />
+
+        <!-- Zone Signpost -->
+        <g transform="translate(-172, -56)">
+          <rect x="0" y="0" width="98" height="32" rx="8" fill="rgba(15,23,42,0.85)" stroke="#10b981" stroke-width="1.5" />
+          <text x="49" y="13" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="8.5" font-weight="700" fill="#6ee7b7">ZONE C</text>
+          <text x="49" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">協作推進單元</text>
+        </g>
+
+        <!-- Curved Gaming Desk + Floating Holographic SEO Growth Graph + RGB PC Tower -->
+        <g filter="url(#softDrop)">
+          <rect x="82" y="-26" width="28" height="44" rx="5" fill="#0f172a" stroke="#10b981" stroke-width="1.5" />
+          <line x1="91" y1="-17" x2="91" y2="8" stroke="#34d399" stroke-width="2.6" filter="url(#neonEmeraldGlow)" />
+          <circle cx="100" cy="-10" r="4.2" fill="none" stroke="#10b981" stroke-width="1.6" />
+          <circle cx="100" cy="2" r="4.2" fill="none" stroke="#6ee7b7" stroke-width="1.6" />
+
+          <path d="M -94 -8 Q 0 -32 94 -8 L 84 24 Q 0 6 -84 24 Z" fill="url(#deskTop)" stroke="#10b981" stroke-width="1.7" />
+          <path d="M -52 -46 Q 0 -56 52 -46 L 50 -14 Q 0 -22 -50 -14 Z" fill="#061914" stroke="#34d399" stroke-width="1.6" />
+          <!-- Holographic SEO Traffic Growth Curve -->
+          <g class="holo-float">
+            <polyline points="-38,-22 -18,-28 2,-24 22,-36 38,-44" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="38" cy="-44" r="3.5" fill="#a7f3d0" />
+            <text x="-34" y="-36" font-family="Orbitron, sans-serif" font-size="8" font-weight="700" fill="#6ee7b7">SEO +142%</text>
+          </g>
+          <rect x="-28" y="-3" width="56" height="12" rx="3" fill="#0f172a" stroke="#10b981" stroke-width="1.3" />
+          <line x1="-22" y1="3" x2="22" y2="3" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3" />
+        </g>
+
+        <path d="M -30 8 C -32 -20 32 -20 30 8 L 26 40 L -26 40 Z" fill="url(#chairDark)" stroke="#10b981" stroke-width="1.7" />
+
+        <!-- High-Detail Chibi Chloe (Cyber Bunny) Mount -->
+        <g id="chibi-mount-marketing" class="chibi-rig" transform="translate(0, 16) scale(0.92)" filter="url(#chibiRimEmerald)"></g>
+
+        <!-- Floating Status Nameplate -->
+        <g id="plate-marketing" class="nameplate-hover" transform="translate(0, -84)"></g>
+      </g>
+
+      <!-- ==================== ZONE D: 復核匯總單元 (NOAH - PURPLE) ==================== -->
+      <g id="zone-qa" class="zone-interactive state-idle" transform="translate(1095, 680)" onclick="openInspector('qa')">
+        <ellipse class="hover-ring" cx="0" cy="24" rx="146" ry="48" fill="rgba(15,23,42,0.75)" stroke="#a855f7" stroke-width="2.8" filter="url(#neonPurpleGlow)" />
+        <ellipse cx="0" cy="24" rx="122" ry="37" fill="none" stroke="#d8b4fe" stroke-width="1" stroke-dasharray="8 6" opacity="0.55" />
+
+        <!-- Zone Signpost -->
+        <g transform="translate(74, -56)">
+          <rect x="0" y="0" width="98" height="32" rx="8" fill="rgba(15,23,42,0.85)" stroke="#a855f7" stroke-width="1.5" />
+          <text x="49" y="13" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="8.5" font-weight="700" fill="#e9d5ff">ZONE D</text>
+          <text x="49" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">復核匯總單元</text>
+        </g>
+
+        <!-- Curved Gaming Desk + Holographic Shield & Checkmark Radar + RGB PC Tower -->
+        <g filter="url(#softDrop)">
+          <rect x="-110" y="-26" width="28" height="44" rx="5" fill="#0f172a" stroke="#a855f7" stroke-width="1.5" />
+          <line x1="-101" y1="-17" x2="-101" y2="8" stroke="#c084fc" stroke-width="2.6" filter="url(#neonPurpleGlow)" />
+          <circle cx="-92" cy="-10" r="4.2" fill="none" stroke="#a855f7" stroke-width="1.6" />
+          <circle cx="-92" cy="2" r="4.2" fill="none" stroke="#e879f9" stroke-width="1.6" />
+
+          <path d="M -94 -8 Q 0 -32 94 -8 L 84 24 Q 0 6 -84 24 Z" fill="url(#deskTop)" stroke="#a855f7" stroke-width="1.7" />
+          <path d="M -52 -46 Q 0 -56 52 -46 L 50 -14 Q 0 -22 -50 -14 Z" fill="#170a28" stroke="#c084fc" stroke-width="1.6" />
+          <!-- Holographic QA Shield & Green Checkmark Radar -->
+          <g class="holo-float">
+            <path d="M 0 -46 L 14 -41 L 14 -30 C 14 -23 0 -18 0 -18 C 0 -18 -14 -23 -14 -30 L -14 -41 Z"
+                  fill="rgba(168,85,247,0.28)" stroke="#d8b4fe" stroke-width="1.5" />
+            <polyline points="-5,-32 -1,-28 6,-36" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="-30" cy="-32" r="9" fill="none" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="3 2" />
+            <circle cx="30" cy="-32" r="9" fill="none" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 2" />
+          </g>
+          <rect x="-28" y="-3" width="56" height="12" rx="3" fill="#0f172a" stroke="#a855f7" stroke-width="1.3" />
+          <line x1="-22" y1="3" x2="22" y2="3" stroke="#e879f9" stroke-width="2" stroke-dasharray="4 3" />
+        </g>
+
+        <path d="M -30 8 C -32 -20 32 -20 30 8 L 26 40 L -26 40 Z" fill="url(#chairDark)" stroke="#a855f7" stroke-width="1.7" />
+
+        <!-- High-Detail Chibi Noah (Shiba Cyber Dog) Mount -->
+        <g id="chibi-mount-qa" class="chibi-rig" transform="translate(0, 16) scale(0.92)" filter="url(#chibiRimPurple)"></g>
+
+        <!-- Floating Status Nameplate -->
+        <g id="plate-qa" class="nameplate-hover" transform="translate(0, -84)"></g>
+      </g>
+    </svg>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- 3. LEFT-SIDE COLLAPSIBLE COMMAND & APPROVAL SIDEBAR + EDGE HANDLE   -->
+  <!-- =================================================================== -->
+  <!-- Sleek Vertical Neon Edge-Handle (Visible when Left Sidebar is Collapsed) -->
+  <button id="leftEdgeHandle" onclick="toggleDock()" class="left-edge-handle cyber-glass fixed left-0 top-1/2 -translate-y-1/2 z-30 rounded-r-2xl border-l-0 border-cyan-400/45 py-4 px-2.5 flex flex-col items-center gap-2.5 cursor-pointer" title="展開批核與指令台" aria-label="展開批核與指令台">
+    <span class="text-cyan-300 text-sm leading-none">▸</span>
+    <span class="vertical-text text-xs font-extrabold text-slate-100 select-none">批核＆指令</span>
+    <span id="edgeHandleBadge" class="min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-cyber font-extrabold bg-amber-500/30 text-amber-200 border border-amber-400/70 shadow-[0_0_12px_rgba(245,158,11,0.65)] flex items-center justify-center tabular-nums">3</span>
+  </button>
+
+  <!-- Split-Screen Left Sidebar on Desktop (md+) / Floating Drawer on Mobile -->
+  <aside id="commandDock" class="left-command-sidebar fixed left-3 top-[74px] bottom-3 z-30 w-[calc(100vw-24px)] max-w-[344px] md:static md:inset-auto md:z-20 md:order-1 md:shrink-0 md:w-[320px] lg:w-[344px] md:max-w-none flex flex-col">
+    <div class="cyber-glass rounded-2xl flex flex-col h-full w-full md:w-[320px] lg:w-[344px] md:min-w-[320px] lg:min-w-[344px] overflow-hidden border border-cyan-500/30 shadow-[0_18px_50px_rgba(0,0,0,0.75)]">
+
+      <!-- Sidebar Top Header Bar: Title + Collapse Button -->
+      <div class="px-3.5 py-2.5 bg-slate-950/75 border-b border-slate-800/80 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 led-beacon"></span>
+          <span class="text-xs font-extrabold tracking-wide text-white">CEO 批核 &amp; 指令台</span>
+        </div>
+        <button onclick="toggleDock()" id="dockToggleBtn" class="px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-400/50 text-[11px] font-semibold text-slate-300 hover:text-white flex items-center gap-1 transition cursor-pointer" title="收合側邊欄">
+          <span>◂</span>
+          <span id="dockToggleText">收合</span>
+        </button>
+      </div>
+
+      <!-- Sidebar Mode Tabs -->
+      <div class="px-3 pt-2.5 pb-2 bg-slate-950/40 border-b border-slate-800/70 grid grid-cols-3 gap-1.5 shrink-0">
+        <button id="tabBtnApprovals" onclick="switchDockTab('approvals')" class="px-2 py-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 bg-cyan-500/20 text-cyan-200 border border-cyan-400/45 transition cursor-pointer">
+          <span>📋 批核</span>
+          <span id="dockApprovalBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-cyber bg-amber-500/25 text-amber-300 border border-amber-400/45 tabular-nums">3</span>
+        </button>
+        <button id="tabBtnMeeting" onclick="switchDockTab('meeting')" class="px-2 py-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 bg-slate-900/65 text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer">
+          <span>💬 會議室</span>
+        </button>
+        <button id="tabBtnCommand" onclick="switchDockTab('command')" class="px-2 py-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 bg-slate-900/65 text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer">
+          <span>⌨️ 指令</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Vertical Sidebar Content -->
+      <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
+
+        <!-- TAB 1: CEO APPROVAL QUEUE (Vertical Stack) -->
+        <div id="dockTabApprovals" class="flex flex-col gap-2.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- TAB 2: LIVE CAT MEETING ROOM (Auto Logs + Direct CEO Discussion) -->
+        <div id="dockTabMeeting" class="hidden flex flex-col gap-2.5">
+          <!-- Connection Mode Banner -->
+          <div id="meetingModeBanner" class="rounded-xl px-3 py-2 bg-slate-900/80 border border-slate-700/70 flex items-center justify-between gap-2 text-[10px]">
+            <span id="meetingModeText" class="text-slate-300">⚪ 離線演示模式（右上 ⚙️ 貼入 Key 即啟用真 AI）</span>
+            <button onclick="openSettingsModal()" class="text-cyan-300 hover:text-cyan-200 font-bold shrink-0 cursor-pointer">設定</button>
+          </div>
+
+          <!-- Quick Discussion Topics -->
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="quickMeetingPrompt('各位貓同事，我哋而家 $0 成本起步，幫我度 3 個最有機會 30 日內賺到美金嘅全球項目！')" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 transition cursor-pointer">💡 度 3 個賺錢方向</button>
+            <button onclick="quickMeetingPrompt('你哋 4 個互相檢討下，我哋現時方案最大嘅風險係咩？點樣解決？')" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 border border-purple-400/35 transition cursor-pointer">🛡️ 風險檢討會議</button>
+          </div>
+
+          <!-- Meeting Chat Feed -->
+          <div id="meetingFeed" class="flex flex-col gap-2.5 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- CEO Direct Chat Input -->
+          <form onsubmit="handleMeetingSubmit(event)" class="cyber-card rounded-xl p-2.5 flex flex-col gap-2">
+            <textarea id="meetingInput" rows="2" placeholder="喺呢度直接同 4 隻貓開會傾偈（例如：我想做 ADHD 英文工具，你哋點睇？）..." class="w-full rounded-lg bg-slate-950/90 border border-slate-700/80 px-2.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none leading-relaxed"></textarea>
+            <button id="btnSendMeeting" type="submit" class="btn-neon-primary w-full rounded-lg py-2 text-xs font-bold cursor-pointer">
+              💬 發言並叫 4 隻貓輪流討論
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 3: CEO COMMAND CONSOLE (Vertical Layout) -->
+        <div id="dockTabCommand" class="hidden flex flex-col gap-3">
+          <!-- Quick Dispatch Preset Chips -->
+          <div class="cyber-card rounded-xl p-3 space-y-2">
+            <div class="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">⚡ 快捷指令模板</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="quickCommand('all', '召開高層會議度新橋，搵下個 $0 藍海項目')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-pink-500/15 hover:bg-pink-500/30 text-pink-200 border border-pink-400/35 transition cursor-pointer">🧠 召開高層會議度新橋</button>
+              <button onclick="quickCommand('tech', '全體加速自動生成 3 個 Freelancer 報價微工具頁')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-cyan-500/15 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/35 transition cursor-pointer">🚀 全體加速生成 SEO 工具</button>
+              <button onclick="quickCommand('qa', '檢查今日收支報告、$0 API 額度與聯盟轉換率')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-purple-500/15 hover:bg-purple-500/30 text-purple-200 border border-purple-400/35 transition cursor-pointer">📊 檢查今日收支報告</button>
+              <button onclick="quickCommand('marketing', '優化頁尾 SaaS 聯盟 CTA 並同步發佈 Dev.to 教學')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/35 transition cursor-pointer">📣 優化 SEO 聯盟 CTA</button>
+            </div>
+          </div>
+
+          <!-- Custom Command Dispatch Form -->
+          <form onsubmit="handleCommandSubmit(event)" class="cyber-card rounded-xl p-3 flex flex-col gap-2.5">
+            <div class="text-[11px] font-bold text-pink-400 uppercase tracking-wider">📡 派發自訂指令</div>
+            <select id="cmdTargetDept" class="w-full rounded-xl bg-slate-900/95 border border-slate-700/80 px-3 py-2 text-xs font-semibold text-cyan-200 focus:outline-none focus:border-cyan-400">
+              <option value="all">🌐 全部門廣播（4 隻貓同事同步執行）</option>
+              <option value="strategy">🐱 戰區 A · Marcus (橘白貓 · 策略部)</option>
+              <option value="tech">🐱 戰區 B · Earl Earl (白色英短 · 開發部)</option>
+              <option value="marketing">🐱 戰區 C · Grey Grey (美短 · 市場部)</option>
+              <option value="qa">🐱 戰區 D · Holiday (布偶貓 · 品管部)</option>
+            </select>
+            <textarea id="cmdInput" rows="3" placeholder="輸入 CEO 指令（例如：將頁尾推薦軟件改為 PandaDoc 免費試用，並追蹤點擊率）..." class="w-full rounded-xl bg-slate-900/95 border border-slate-700/80 px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 resize-none leading-relaxed"></textarea>
+            <button type="submit" class="btn-neon-primary w-full rounded-xl py-2.5 text-xs font-bold cursor-pointer">
+              立即派發指令 ➔
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Subtle Footer Hint -->
+      <div class="px-3.5 py-2 bg-slate-950/60 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400 shrink-0">
+        <span id="syncStatusText">⚡ 本地演示模式</span>
+        <span class="text-emerald-400 font-semibold">● $0 成本鎖定</span>
+      </div>
+    </div>
+  </aside>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 4. INTERACTIVE DARK-GLASS SIDE INSPECTION DRAWER                    -->
+  <!-- =================================================================== -->
+  <div id="inspectorOverlay" class="drawer-overlay fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-[4px]" onclick="closeInspectorIfBackdrop(event)">
+    <aside class="drawer-sheet cyber-glass w-full max-w-md h-full p-5 flex flex-col justify-between border-l border-cyan-500/30 overflow-y-auto">
+      <div class="space-y-4">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between">
+          <span id="drawerZoneTag" class="px-2.5 py-1 rounded-full text-[11px] font-cyber font-bold tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">ZONE A</span>
+          <button onclick="closeInspector()" class="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="關閉">✕</button>
+        </div>
+
+        <!-- Large Close-Up High-Detail Chibi SVG Portrait Showcase -->
+        <div id="drawerPortraitFrame" class="relative rounded-2xl p-4 bg-gradient-to-b from-slate-900/90 via-slate-950/95 to-slate-900/90 border border-slate-700/70 flex flex-col items-center justify-center overflow-hidden">
+          <div id="drawerPortraitGlow" class="absolute w-44 h-44 rounded-full blur-3xl opacity-30 pointer-events-none"></div>
+          <svg id="drawerPortraitSvg" viewBox="-75 -95 150 155" class="relative z-10 w-44 h-44 block overflow-visible"></svg>
+          <div class="relative z-10 text-center mt-1">
+            <div class="flex items-center justify-center gap-2">
+              <h2 id="drawerName" class="text-lg font-extrabold text-white">Marcus</h2>
+              <span id="drawerStatusPill" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold">運作中</span>
+            </div>
+            <p id="drawerRole" class="text-xs text-slate-400 mt-0.5">橘白貓 · 策略研究主管</p>
+          </div>
+        </div>
+
+        <!-- Efficiency Progress & Output Stats -->
+        <div class="cyber-card rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-400 font-medium">自動化運作效能</span>
+            <span id="drawerEffText" class="font-cyber font-bold text-cyan-300">98.6%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+            <div id="drawerEffBar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-500" style="width: 98.6%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+            <span>累計完成自動化任務</span>
+            <span id="drawerTaskCount" class="font-cyber text-white font-bold">12 項</span>
+          </div>
+        </div>
+
+        <!-- Current Task & Recent Outputs -->
+        <div class="cyber-card rounded-xl p-3.5 space-y-1.5">
+          <div class="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">當前執行中任務</div>
+          <p id="drawerCurrentTask" class="text-xs text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <div class="cyber-card rounded-xl p-3.5 space-y-2">
+          <div class="text-[11px] font-bold text-pink-400 uppercase tracking-wider">最新產出檔案</div>
+          <div id="drawerRecentOutput" class="rounded-lg bg-slate-950/80 border border-slate-800 p-2.5 text-xs text-slate-300 leading-relaxed"></div>
+        </div>
+
+        <!-- Live Ping Response Bubble -->
+        <div id="drawerPingReply" class="hidden rounded-xl bg-cyan-500/12 border border-cyan-400/35 p-3 text-xs text-cyan-100 leading-relaxed"></div>
+      </div>
+
+      <!-- Ping Agent Action Button -->
+      <div class="pt-4 mt-4 border-t border-slate-800">
+        <button onclick="pingActiveAgent()" class="btn-neon-primary w-full rounded-xl py-3 px-4 text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+          <span>👋 拍膊頭要求即時匯報</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 4B. LOCAL GEMINI API KEY SETTINGS MODAL                             -->
+  <!-- =================================================================== -->
+  <div id="settingsOverlay" class="drawer-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-[5px] p-4" onclick="closeSettingsIfBackdrop(event)">
+    <div class="cyber-glass w-full max-w-md rounded-2xl p-5 border border-cyan-500/35 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-base">⚙️</span>
+          <h3 class="text-sm font-extrabold text-white">Gemini API 免費連線設定</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="w-7 h-7 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs cursor-pointer">✕</button>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3 text-[11px] text-slate-300 leading-relaxed space-y-1.5">
+        <p>貼入你喺 <span class="text-cyan-300 font-semibold">Google AI Studio</span> 免費領取嘅 API Key，即可喺「💬 會議室」直接同 4 隻貓即時傾偈討論！</p>
+        <p class="text-emerald-300">🔒 安全保證：金鑰只會儲存在你呢部機嘅瀏覽器（localStorage），絕對唔會上傳去 GitHub 或任何伺服器。</p>
+        <p class="text-amber-300">🌐 香港區提示：喺網頁即時傾偈時請確保開啟 VPN（美／日／星）；後台每日自動開會則毋須 VPN。</p>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="apiKeyInput" class="text-[11px] font-bold text-slate-300">Google Gemini API Key（免費版）</label>
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full rounded-xl bg-slate-950/90 border border-slate-700/80 px-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 font-mono" />
+      </div>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button onclick="saveApiKey()" class="btn-neon-primary flex-1 rounded-xl py-2.5 text-xs font-bold cursor-pointer">💾 儲存並啟用即時連線</button>
+        <button onclick="clearApiKey()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/35 text-xs font-bold cursor-pointer">清除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 5. FLOATING CYBER TOAST ROOT                                        -->
+  <!-- =================================================================== -->
+  <div id="toastRoot" class="fixed top-20 left-1/2 z-50 pointer-events-none"></div>
+
+  <!-- =================================================================== -->
+  <!-- 6. APPLICATION ENGINE: CHIBI SVG GENERATOR, CANVAS FX & STATE       -->
+  <!-- =================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SCI-FI SYNTHESIZER (Zero External Audio URLs)
+    // =========================================================================
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSciFiTone(notes, vol = 0.05) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        notes.forEach(({ f, d = 0, dur = 0.25, type = 'sine' }) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, now + d);
+          gain.gain.setValueAtTime(0.0001, now + d);
+          gain.gain.linearRampToValueAtTime(vol, now + d + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + d + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + d);
+          osc.stop(now + d + dur + 0.02);
+        });
+      } catch (err) {
+        // Silently ignore audio policy restrictions
+      }
+    }
+
+    const sfx = {
+      click: () => playSciFiTone([{ f: 740, dur: 0.14, type: 'triangle' }], 0.035),
+      approve: () => playSciFiTone([
+        { f: 587.33, d: 0, dur: 0.22 },
+        { f: 880, d: 0.07, dur: 0.34, type: 'triangle' }
+      ], 0.05),
+      reject: () => playSciFiTone([
+        { f: 415, d: 0, dur: 0.18, type: 'sawtooth' },
+        { f: 311, d: 0.08, dur: 0.24, type: 'triangle' }
+      ], 0.032),
+      dispatch: () => playSciFiTone([
+        { f: 523.25, d: 0, dur: 0.16, type: 'triangle' },
+        { f: 659.25, d: 0.05, dur: 0.16, type: 'triangle' },
+        { f: 1046.5, d: 0.1, dur: 0.28, type: 'sine' }
+      ], 0.045),
+      dayRun: () => playSciFiTone([
+        { f: 440, d: 0, dur: 0.18, type: 'triangle' },
+        { f: 554.37, d: 0.06, dur: 0.2, type: 'triangle' },
+        { f: 659.25, d: 0.12, dur: 0.24, type: 'sine' },
+        { f: 880, d: 0.18, dur: 0.35, type: 'sine' }
+      ], 0.048),
+      goalHit: () => playSciFiTone([
+        { f: 523.25, d: 0, dur: 0.25 },
+        { f: 659.25, d: 0.08, dur: 0.25 },
+        { f: 783.99, d: 0.16, dur: 0.28 },
+        { f: 1046.5, d: 0.24, dur: 0.55 }
+      ], 0.06)
+    };
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('btnSound').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) sfx.click();
+      showToast(soundOn ? '科幻音效已開啟' : '音效已靜音', 'cyan');
+    }
+
+    // =========================================================================
+    // 2. HIGH-DETAIL 3D-SHADED CHIBI CYBER-PET SVG BUILDER ("公仔")
+    // =========================================================================
+    function buildCuteEyes(accentHex, blinkClass) {
+      return `
+        <g class="chibi-eyes-blink ${blinkClass}">
+          <!-- Left Glossy Chibi Eye -->
+          <ellipse cx="-14" cy="-26" rx="7.2" ry="8.4" fill="#090d1a" />
+          <ellipse cx="-14" cy="-23.2" rx="5.2" ry="4.2" fill="${accentHex}" opacity="0.82" />
+          <circle cx="-14" cy="-26.5" r="4.2" fill="#050814" />
+          <circle cx="-16.2" cy="-29.5" r="2.7" fill="#ffffff" />
+          <circle cx="-11.6" cy="-22.6" r="1.3" fill="#ffffff" opacity="0.9" />
+          <!-- Right Glossy Chibi Eye -->
+          <ellipse cx="14" cy="-26" rx="7.2" ry="8.4" fill="#090d1a" />
+          <ellipse cx="14" cy="-23.2" rx="5.2" ry="4.2" fill="${accentHex}" opacity="0.82" />
+          <circle cx="14" cy="-26.5" r="4.2" fill="#050814" />
+          <circle cx="11.8" cy="-29.5" r="2.7" fill="#ffffff" />
+          <circle cx="16.4" cy="-22.6" r="1.3" fill="#ffffff" opacity="0.9" />
+        </g>
+      `;
+    }
+
+    function buildChibiSVG(agentId) {
+      // Reusable Alert Exclamation Badge for "待 CEO 批核"
+      const alertBadge = `
+        <g class="alert-badge" transform="translate(36, -64)">
+          <circle cx="0" cy="0" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="2" />
+          <text x="0" y="4.5" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">!</text>
+        </g>
+      `;
+
+      // 1. MOCHI — Ginger & White Tabby Cat (Warm Amber #f59e0b)
+      if (agentId === 'strategy') {
+        return `
+          <g class="anim-breathe">
+            <ellipse cx="0" cy="36" rx="28" ry="8" fill="#020617" opacity="0.55" />
+            <!-- Amber Cyber Hoodie -->
+            <path d="M -24 28 C -26 2 -14 -4 0 -4 C 14 -4 26 2 24 28 C 14 34 -14 34 -24 28 Z" fill="url(#hoodieDark)" stroke="#f59e0b" stroke-width="1.6" />
+            <path d="M -8 -2 L 0 14 L 8 -2" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+            <line x1="0" y1="14" x2="0" y2="30" stroke="#f59e0b" stroke-width="1.6" />
+            <!-- Cute Ginger Cat Paws (White Socks!) -->
+            <g class="paw-left">
+              <ellipse cx="-21" cy="14" rx="8.8" ry="7" fill="url(#gingerFur)" stroke="#9a3412" stroke-width="1.2" />
+              <ellipse cx="-21" cy="16.5" rx="5.2" ry="3.5" fill="#ffffff" />
+            </g>
+            <g class="paw-right">
+              <ellipse cx="21" cy="14" rx="8.8" ry="7" fill="url(#gingerFur)" stroke="#9a3412" stroke-width="1.2" />
+              <ellipse cx="21" cy="16.5" rx="5.2" ry="3.5" fill="#ffffff" />
+            </g>
+            <!-- Cute Triangular Cat Ears -->
+            <path d="M -29 -44 L -34 -74 L -9 -57 Z" fill="url(#gingerFur)" stroke="#9a3412" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M -25 -50 L -28 -65 L -15 -56 Z" fill="#fbcfe8" opacity="0.78" />
+            <g class="ear-right">
+              <path d="M 29 -44 L 34 -74 L 9 -57 Z" fill="url(#gingerFur)" stroke="#9a3412" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M 25 -50 L 28 -65 L 15 -56 Z" fill="#fbcfe8" opacity="0.78" />
+            </g>
+            <!-- Round Ginger Cat Head -->
+            <ellipse cx="0" cy="-32" rx="34" ry="28.5" fill="url(#gingerFur)" stroke="#9a3412" stroke-width="1.4" />
+            <!-- White Lower Face & Chin -->
+            <path d="M -31 -22 C -18 -26 -8 -18 0 -17 C 8 -18 18 -26 31 -22 C 29 -7 18 -3.5 0 -3.5 C -18 -3.5 -29 -7 -31 -22 Z" fill="url(#creamFur)" />
+            <!-- Ginger Tabby Forehead & Cheek Stripes -->
+            <path d="M -6 -57 L -5 -48 M 0 -59 L 0 -47 M 6 -57 L 5 -48" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M -32 -29 L -24 -28 M -31 -23 L -25 -23" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M 32 -29 L 24 -28 M 31 -23 L 25 -23" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Rosy Blush -->
+            <ellipse cx="-22" cy="-16" rx="6.5" ry="4" fill="url(#blushGlow)" />
+            <ellipse cx="22" cy="-16" rx="6.5" ry="4" fill="url(#blushGlow)" />
+            <!-- Cute Amber-Lit Cat Eyes -->
+            ${buildCuteEyes('#fbbf24', 'blink-delay-1')}
+            <!-- Pink Cat Nose & :3 Mouth -->
+            <ellipse cx="0" cy="-17" rx="3.2" ry="2.2" fill="#f472b6" />
+            <path d="M -5.5 -12 Q -2.5 -9 0 -12.5 Q 2.5 -9 5.5 -12" fill="none" stroke="#451a03" stroke-width="1.7" stroke-linecap="round" />
+            <!-- Golden Holographic Strategy Visor -->
+            <path d="M -28 -33 L 28 -33 L 24 -21 L 4 -21 L 0 -25 L -4 -21 L -24 -21 Z" fill="rgba(251,191,36,0.2)" stroke="#fbbf24" stroke-width="1.5" />
+            <!-- Gold RGB Gaming Headset -->
+            <path d="M -36 -31 A 37 35 0 0 1 36 -31" fill="none" stroke="#1e293b" stroke-width="5.2" />
+            <path d="M -36 -31 A 37 35 0 0 1 36 -31" fill="none" stroke="#f59e0b" stroke-width="1.7" stroke-dasharray="14 8" />
+            <rect x="-41" y="-37" width="10" height="22" rx="5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8" />
+            <rect x="31" y="-37" width="10" height="22" rx="5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8" />
+            ${alertBadge}
+          </g>
+        `;
+      }
+
+      // 2. EARL EARL — White British Shorthair Cyber Cat (Electric Cyan #06b6d4)
+      if (agentId === 'tech') {
+        return `
+          <g class="anim-breathe">
+            <ellipse cx="0" cy="36" rx="29" ry="8" fill="#020617" opacity="0.55" />
+            <!-- Techwear Hoodie -->
+            <path d="M -25 28 C -27 2 -15 -4 0 -4 C 15 -4 27 2 25 28 C 15 35 -15 35 -25 28 Z" fill="url(#hoodieDark)" stroke="#06b6d4" stroke-width="1.6" />
+            <line x1="0" y1="-2" x2="0" y2="30" stroke="#22d3ee" stroke-width="2" />
+            <circle cx="-11" cy="10" r="3" fill="#06b6d4" />
+            <rect x="6" y="7" width="10" height="4" rx="2" fill="#38bdf8" />
+            <!-- Extra Chubby Snowy-White British Shorthair Paws -->
+            <g class="paw-left">
+              <ellipse cx="-22" cy="14" rx="9.2" ry="7.4" fill="url(#bshFur)" stroke="#94a3b8" stroke-width="1.2" />
+              <circle cx="-22" cy="16" r="3.2" fill="#fbcfe8" opacity="0.8" />
+            </g>
+            <g class="paw-right">
+              <ellipse cx="22" cy="14" rx="9.2" ry="7.4" fill="url(#bshFur)" stroke="#94a3b8" stroke-width="1.2" />
+              <circle cx="22" cy="16" r="3.2" fill="#fbcfe8" opacity="0.8" />
+            </g>
+            <!-- Small Rounded Wide-Set White British Shorthair Ears -->
+            <path d="M -30 -44 C -34 -64 -20 -68 -10 -56 Z" fill="url(#bshFur)" stroke="#94a3b8" stroke-width="1.4" />
+            <path d="M -26 -49 C -27 -59 -20 -61 -15 -55 Z" fill="#f9a8d4" opacity="0.72" />
+            <g class="ear-right">
+              <path d="M 30 -44 C 34 -64 20 -68 10 -56 Z" fill="url(#bshFur)" stroke="#94a3b8" stroke-width="1.4" />
+              <path d="M 26 -49 C 27 -59 20 -61 15 -55 Z" fill="#f9a8d4" opacity="0.72" />
+            </g>
+            <!-- Iconic Super Round Plush White British Shorthair Head -->
+            <ellipse cx="0" cy="-31" rx="36" ry="29.5" fill="url(#bshFur)" stroke="#94a3b8" stroke-width="1.4" />
+            <!-- Big Fluffy White BSH Cheeks -->
+            <ellipse cx="-16" cy="-15" rx="14.5" ry="9.5" fill="url(#bshCheek)" opacity="0.78" />
+            <ellipse cx="16" cy="-15" rx="14.5" ry="9.5" fill="url(#bshCheek)" opacity="0.78" />
+            <path d="M -18 -56 Q 0 -62 18 -56" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+            <!-- Cute Blush -->
+            <ellipse cx="-24" cy="-17" rx="6.5" ry="4" fill="url(#blushGlow)" />
+            <ellipse cx="24" cy="-17" rx="6.5" ry="4" fill="url(#blushGlow)" />
+            <!-- Big Round BSH Eyes (Warm Copper-Gold Glow) -->
+            ${buildCuteEyes('#f59e0b', 'blink-delay-2')}
+            <!-- Cute Soft Pink Nose & Chubby :3 Mouth -->
+            <ellipse cx="0" cy="-17" rx="3.4" ry="2.3" fill="#f472b6" />
+            <path d="M -6.5 -12 Q -3.2 -8.5 0 -12.8 Q 3.2 -8.5 6.5 -12" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Cyan Glowing Cat-Ear Gaming Headphones -->
+            <path d="M -38 -31 A 39 35 0 0 1 38 -31" fill="none" stroke="#0f172a" stroke-width="5.5" />
+            <path d="M -38 -31 A 39 35 0 0 1 38 -31" fill="none" stroke="#22d3ee" stroke-width="1.8" />
+            <polygon points="-26,-62 -20,-79 -10,-65" fill="rgba(6,182,212,0.3)" stroke="#22d3ee" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="26,-62 20,-79 10,-65" fill="rgba(6,182,212,0.3)" stroke="#22d3ee" stroke-width="2.2" stroke-linejoin="round" />
+            <rect x="-43" y="-37" width="10" height="22" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8" />
+            <rect x="33" y="-37" width="10" height="22" rx="5" fill="#0f172a" stroke="#22d3ee" stroke-width="1.8" />
+            <circle cx="-38" cy="-26" r="2.8" fill="#67e8f9" />
+            <circle cx="38" cy="-26" r="2.8" fill="#67e8f9" />
+            ${alertBadge}
+          </g>
+        `;
+      }
+
+      // 3. GREY GREY — American Shorthair Silver Tabby Cat (Neon Emerald #10b981)
+      if (agentId === 'marketing') {
+        return `
+          <g class="anim-breathe">
+            <ellipse cx="0" cy="36" rx="28" ry="8" fill="#020617" opacity="0.55" />
+            <!-- Mint Cyber Streetwear Hoodie -->
+            <path d="M -23 28 C -25 2 -14 -4 0 -4 C 14 -4 25 2 23 28 C 14 34 -14 34 -23 28 Z" fill="#132a25" stroke="#10b981" stroke-width="1.6" />
+            <path d="M -10 -2 L -8 16 M 10 -2 L 8 16" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" />
+            <!-- Silver Tabby Paws -->
+            <g class="paw-left">
+              <ellipse cx="-21" cy="14" rx="8.6" ry="7" fill="url(#ashFur)" stroke="#334155" stroke-width="1.2" />
+              <line x1="-25" y1="12" x2="-17" y2="12" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <g class="paw-right">
+              <ellipse cx="21" cy="14" rx="8.6" ry="7" fill="url(#ashFur)" stroke="#334155" stroke-width="1.2" />
+              <line x1="17" y1="12" x2="25" y2="12" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <!-- Classic American Shorthair Cat Ears -->
+            <path d="M -29 -45 L -33 -74 L -9 -57 Z" fill="url(#ashFur)" stroke="#334155" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M -25 -50 L -28 -65 L -15 -56 Z" fill="#fbcfe8" opacity="0.72" />
+            <g class="ear-right">
+              <path d="M 29 -45 L 33 -74 L 9 -57 Z" fill="url(#ashFur)" stroke="#334155" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M 25 -50 L 28 -65 L 15 -56 Z" fill="#fbcfe8" opacity="0.72" />
+            </g>
+            <!-- Sleek Silver-Grey American Shorthair Head -->
+            <ellipse cx="0" cy="-32" rx="34" ry="28.5" fill="url(#ashFur)" stroke="#334155" stroke-width="1.4" />
+            <!-- Soft White Muzzle & Chin -->
+            <ellipse cx="0" cy="-14" rx="16" ry="10" fill="#f8fafc" opacity="0.88" />
+            <!-- Iconic American Shorthair Charcoal "M" Forehead Mark -->
+            <path d="M -10 -46 L -7 -56 L 0 -49 L 7 -56 L 10 -46" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Classic Tabby Cheek Stripes (3 lines each side) -->
+            <path d="M -33 -30 L -23 -28 M -33 -24 L -24 -23 M -30 -18 L -23 -19" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+            <path d="M 33 -30 L 23 -28 M 33 -24 L 24 -23 M 30 -18 L 23 -19" stroke="#1e293b" stroke-width="2" stroke-linecap="round" />
+            <!-- Rosy Blush -->
+            <ellipse cx="-21" cy="-16" rx="6" ry="3.8" fill="url(#blushGlow)" />
+            <ellipse cx="21" cy="-16" rx="6" ry="3.8" fill="url(#blushGlow)" />
+            <!-- Bright Emerald-Green American Shorthair Eyes -->
+            ${buildCuteEyes('#34d399', 'blink-delay-3')}
+            <!-- Cute Terracotta/Pink Nose & Happy :3 Smile -->
+            <ellipse cx="0" cy="-17.2" rx="3.2" ry="2.2" fill="#fb7185" stroke="#475569" stroke-width="0.6" />
+            <path d="M -5.8 -12 Q -2.8 -8.8 0 -12.4 Q 2.8 -8.8 5.8 -12" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Emerald RGB Gaming Headset -->
+            <path d="M -36 -31 A 37 34 0 0 1 36 -31" fill="none" stroke="#0f172a" stroke-width="5.2" />
+            <path d="M -36 -31 A 37 34 0 0 1 36 -31" fill="none" stroke="#34d399" stroke-width="1.7" />
+            <rect x="-41" y="-37" width="10" height="22" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1.8" />
+            <rect x="31" y="-37" width="10" height="22" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1.8" />
+            <line x1="-36" y1="-31" x2="-36" y2="-21" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="36" y1="-31" x2="36" y2="-21" stroke="#6ee7b7" stroke-width="2.4" stroke-linecap="round" />
+            ${alertBadge}
+          </g>
+        `;
+      }
+
+      // 4. YUKI — Ragdoll Cyber Cat (Neon Purple #a855f7)
+      if (agentId === 'qa') {
+        return `
+          <g class="anim-breathe">
+            <ellipse cx="0" cy="36" rx="28" ry="8" fill="#020617" opacity="0.55" />
+            <!-- Dark Violet Cyber Hoodie + Fluffy White Ragdoll Neck Ruff -->
+            <path d="M -24 28 C -26 2 -14 -4 0 -4 C 14 -4 26 2 24 28 C 14 34 -14 34 -24 28 Z" fill="#1e1538" stroke="#a855f7" stroke-width="1.6" />
+            <path d="M -16 -3 Q -8 8 0 4 Q 8 8 16 -3 Z" fill="#ffffff" opacity="0.92" />
+            <!-- Fluffy White Ragdoll Paws -->
+            <g class="paw-left">
+              <ellipse cx="-21" cy="14" rx="8.6" ry="7" fill="url(#ragdollFur)" stroke="#94a3b8" stroke-width="1.2" />
+            </g>
+            <g class="paw-right">
+              <ellipse cx="21" cy="14" rx="8.6" ry="7" fill="url(#ragdollFur)" stroke="#94a3b8" stroke-width="1.2" />
+            </g>
+            <!-- Seal-Point Dark Brown Ragdoll Ears -->
+            <path d="M -29 -44 L -34 -74 L -9 -57 Z" fill="url(#ragdollPoint)" stroke="#1c1917" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M -25 -50 L -28 -65 L -15 -56 Z" fill="#d6d3d1" opacity="0.65" />
+            <g class="ear-right">
+              <path d="M 29 -44 L 34 -74 L 9 -57 Z" fill="url(#ragdollPoint)" stroke="#1c1917" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M 25 -50 L 28 -65 L 15 -56 Z" fill="#d6d3d1" opacity="0.65" />
+            </g>
+            <!-- Fluffy Creamy-White Ragdoll Head -->
+            <ellipse cx="0" cy="-32" rx="34.5" ry="28.5" fill="url(#ragdollFur)" stroke="#94a3b8" stroke-width="1.4" />
+            <!-- Iconic Bicolor / Seal-Point Soft Mask Around Eyes (Inverted White V on Forehead) -->
+            <path d="M -31 -34 C -26 -48 -14 -50 -6 -38 C -4 -26 -10 -18 -26 -20 C -31 -24 -32 -29 -31 -34 Z" fill="url(#ragdollPoint)" opacity="0.82" />
+            <path d="M 31 -34 C 26 -48 14 -50 6 -38 C 4 -26 10 -18 26 -20 C 31 -24 32 -29 31 -34 Z" fill="url(#ragdollPoint)" opacity="0.82" />
+            <!-- Soft Blush -->
+            <ellipse cx="-22" cy="-16" rx="6" ry="3.8" fill="url(#blushGlow)" />
+            <ellipse cx="22" cy="-16" rx="6" ry="3.8" fill="url(#blushGlow)" />
+            <!-- Dreamy Sapphire-Blue Ragdoll Eyes -->
+            ${buildCuteEyes('#38bdf8', 'blink-delay-4')}
+            <!-- Cute Pink Nose & Gentle :3 Mouth -->
+            <ellipse cx="0" cy="-17" rx="3.1" ry="2.1" fill="#f472b6" />
+            <path d="M -5.5 -12 Q -2.5 -9 0 -12.5 Q 2.5 -9 5.5 -12" fill="none" stroke="#44403c" stroke-width="1.7" stroke-linecap="round" />
+            <!-- Translucent Purple Cyber Monocle Visor over Right Eye -->
+            <path d="M 4 -35 L 28 -35 L 25 -19 L 7 -19 Z" fill="rgba(168,85,247,0.28)" stroke="#d8b4fe" stroke-width="1.8" />
+            <line x1="10" y1="-32" x2="18" y2="-22" stroke="#ffffff" stroke-width="1.4" opacity="0.7" />
+            <!-- Purple RGB Gaming Headset -->
+            <path d="M -36 -31 A 37 34 0 0 1 36 -31" fill="none" stroke="#0f172a" stroke-width="5.2" />
+            <path d="M -36 -31 A 37 34 0 0 1 36 -31" fill="none" stroke="#c084fc" stroke-width="1.7" />
+            <rect x="-41" y="-37" width="10" height="22" rx="5" fill="#0f172a" stroke="#c084fc" stroke-width="1.8" />
+            <rect x="31" y="-37" width="10" height="22" rx="5" fill="#0f172a" stroke="#c084fc" stroke-width="1.8" />
+            <circle cx="-36" cy="-26" r="2.6" fill="#e879f9" />
+            <circle cx="36" cy="-26" r="2.6" fill="#e879f9" />
+            ${alertBadge}
+          </g>
+        `;
+      }
+
+      // 5. HUMAN FEMALE CEO — Stylish Chibi Cyber Boss Fulvia!
+      return `
+        <g class="anim-breathe">
+          <ellipse cx="0" cy="36" rx="28" ry="8" fill="#020617" opacity="0.6" />
+          <!-- Flowing Long Back Hair Behind Shoulders -->
+          <path d="M -35 -36 C -41 -6 -37 16 -27 30 L 27 30 C 37 16 41 -6 35 -36 Z" fill="url(#humanHair)" stroke="#ec4899" stroke-width="1.1" stroke-linejoin="round" />
+          <!-- Chic Female Executive Cyber Jacket + Neon Pink Trim & Gold Pendant -->
+          <path d="M -23 28 C -25 3 -14 -3 0 -3 C 14 -3 25 3 23 28 C 14 35 -14 35 -23 28 Z" fill="#0f172a" stroke="#ec4899" stroke-width="1.8" />
+          <path d="M -11 -2 L 0 15 L 11 -2 Z" fill="#1e293b" />
+          <path d="M -9 -1 Q 0 10 9 -1" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" />
+          <circle cx="0" cy="6.2" r="2.6" fill="#fbbf24" />
+          <!-- Human Hands -->
+          <ellipse cx="-20" cy="15" rx="7" ry="5.8" fill="url(#humanSkin)" stroke="#c28562" stroke-width="1.1" />
+          <ellipse cx="20" cy="15" rx="7" ry="5.8" fill="url(#humanSkin)" stroke="#c28562" stroke-width="1.1" />
+          <!-- Neck -->
+          <rect x="-6.5" y="-11" width="13" height="11" rx="4" fill="url(#humanSkin)" />
+          <!-- Human Ears + Glowing Cyber Hoop Earrings -->
+          <ellipse cx="-27.5" cy="-29" rx="4.5" ry="6.5" fill="url(#humanSkin)" stroke="#c28562" stroke-width="1.1" />
+          <ellipse cx="27.5" cy="-29" rx="4.5" ry="6.5" fill="url(#humanSkin)" stroke="#c28562" stroke-width="1.1" />
+          <circle cx="-28.5" cy="-21.5" r="3" fill="none" stroke="#fbbf24" stroke-width="1.6" />
+          <circle cx="28.5" cy="-21.5" r="3" fill="none" stroke="#fbbf24" stroke-width="1.6" />
+          <!-- Top Hair Crown Volume -->
+          <ellipse cx="0" cy="-42" rx="34" ry="29" fill="url(#humanHair)" />
+          <!-- Chibi Female Face -->
+          <ellipse cx="0" cy="-30" rx="27" ry="25.5" fill="url(#humanSkin)" stroke="#d49b79" stroke-width="1.2" />
+          <!-- Soft Rosy Cheeks -->
+          <ellipse cx="-17" cy="-20" rx="5.5" ry="3.4" fill="url(#blushGlow)" opacity="0.72" />
+          <ellipse cx="17" cy="-20" rx="5.5" ry="3.4" fill="url(#blushGlow)" opacity="0.72" />
+          <!-- Side-Framing Long Hair Locks -->
+          <path d="M -29 -34 C -33 -16 -30 4 -22 14 C -24 2 -24 -14 -22 -28 Z" fill="url(#humanHair)" />
+          <path d="M 29 -34 C 33 -16 30 4 22 14 C 24 2 24 -14 22 -28 Z" fill="url(#humanHair)" />
+          <!-- Stylish Feminine Layered Bangs -->
+          <path d="M -32 -34 C -33 -60 -16 -70 0 -69 C 16 -70 33 -60 32 -34 C 26 -44 19 -46 13 -39 C 8 -48 0 -50 -6 -39 C -13 -48 -22 -46 -27 -37 Z" fill="url(#humanHair)" stroke="#f472b6" stroke-width="1.1" stroke-linejoin="round" />
+          <!-- Neon Pink & Cyan Hair Highlights + Cute Cyber Hairpin -->
+          <path d="M -18 -60 Q 0 -66 18 -58" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round" opacity="0.82" />
+          <rect x="13" y="-50" width="11" height="3.8" rx="1.9" transform="rotate(18 18 -48)" fill="#22d3ee" stroke="#ffffff" stroke-width="0.7" />
+          <!-- Chic Cat-Eye Cyber Sunglasses -->
+          <path d="M -26 -37 L -3 -34 L -6 -21 L -22 -21 Z" fill="url(#bossShades)" stroke="#67e8f9" stroke-width="1.6" />
+          <path d="M 26 -37 L 3 -34 L 6 -21 L 22 -21 Z" fill="url(#bossShades)" stroke="#f472b6" stroke-width="1.6" />
+          <line x1="-3" y1="-32" x2="3" y2="-32" stroke="#ffffff" stroke-width="2" />
+          <line x1="-20" y1="-33" x2="-12" y2="-23" stroke="#ffffff" stroke-width="1.7" opacity="0.85" />
+          <line x1="8" y1="-33" x2="16" y2="-23" stroke="#ffffff" stroke-width="1.7" opacity="0.85" />
+          <!-- Sweet Confident Female CEO Smile -->
+          <path d="M -5.5 -13.5 Q 0 -9.5 5.5 -13.5" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+      `;
+    }
+
+    // =========================================================================
+    // 3. STATE & AGENT DATA
+    // =========================================================================
+    const state = {
+      day: 1,
+      revenue: 0.00,
+      goal: 20.00,
+      toolsCount: 5,
+      visitors: 128,
+      progressPct: 68,
+      activeMission: '自動部署 Freelancer 微工具矩陣',
+      sparkData: [42, 56, 52, 74, 82, 108, 128],
+      nextIssueId: 104,
+      dockTab: 'approvals',
+      dockCollapsed: false,
+      activeDrawerId: null,
+      goalHit: false,
+      apiKey: localStorage.getItem('gcorp_gemini_api_key') || '',
+      isChatting: false,
+      githubSynced: false,
+      meetingLogs: [
+        {
+          day: 1,
+          time: '09:00 HKT',
+          topic: 'G-CORP 開張大吉會議',
+          messages: [
+            { agent: 'strategy', name: 'Marcus', text: '喵！Fulvia 老闆好！我已經幫公司掃描好歐美 Freelancer 報價痛點，隨時可以開波。' },
+            { agent: 'tech', name: 'Earl Earl', text: '我隻白色肉球已經準備好寫純前端微工具，用 GitHub Pages 免費託管 $0 成本！' },
+            { agent: 'marketing', name: 'Grey Grey', text: 'SEO 長尾詞同 Dev.to 免費引流交俾我，唔使老闆出一毫子廣告費。' },
+            { agent: 'qa', name: 'Holiday', text: '確認所有 API 同雲端開支鎖死 $0.00！Fulvia 隨時可以喺下面打字同我哋開會。' }
+          ]
+        }
+      ]
+    };
+
+    const agents = {
+      strategy: {
+        id: 'strategy',
+        zone: 'ZONE A · 策略規劃單元',
+        name: 'Marcus',
+        species: '橘白貓 (Ginger Tabby) · 策略研究主管',
+        color: '#f59e0b',
+        status: 'working',
+        efficiency: 98.4,
+        tasksDone: 9,
+        currentTask: '監測歐美 Freelancer 報價與稅務長尾搜尋詞，規劃下週 10 個高轉換率微工具。',
+        recentOutput: '📄 2027_BlueOcean_Keywords.md — 鎖定 3 個極低競爭詞，預估 PartnerStack 轉換率 3.4%。',
+        pingReplies: [
+          '喵！Fulvia 老闆你好！剛跑完新一輪長尾關鍵字分析，Video Editor 時薪計算機搜尋量升咗 28%，建議聽日優先開發！',
+          '報告 Fulvia：PartnerStack 嘅 PandaDoc 仲維持緊 30% 首年分潤，賺夠錢記得買罐罐俾我哋！',
+          '收到指令！Marcus 已經將「ADHD 友善理財計算機」加入我哋嘅 Q1 產品路線圖。'
+        ]
+      },
+      tech: {
+        id: 'tech',
+        zone: 'ZONE B · 能力裝配單元',
+        name: 'Earl Earl',
+        species: '白色英國短毛貓 (White British Shorthair) · 全端開發主管',
+        color: '#06b6d4',
+        status: 'approval',
+        efficiency: 99.1,
+        tasksDone: 15,
+        currentTask: '透過 GitHub Actions + Gemini API 免費額度自動生成純前端互動工具頁，等待批核推送。',
+        recentOutput: '⚙️ auto_deploy_pipeline.yml — 5 個響應式微工具通過 0-Bug 測試，Lighthouse 評分 99/100。',
+        pingReplies: [
+          '奴才…唔係，Fulvia CEO 放心！GitHub Actions 免費額度仲剩 96%，剛用白色肥肉球自動更新完 sitemap.xml！',
+          '報告老闆：新寫好嘅 Invoice Tax Splitter 已經通過驗算，你一撳 Approve 即刻上線！',
+          '收到！已經將全部靜態頁壓縮到 16KB 以內，全球開啟速度 0.3 秒，完事可以開罐罐未？'
+        ]
+      },
+      marketing: {
+        id: 'marketing',
+        zone: 'ZONE C · 協作推進單元',
+        name: 'Grey Grey',
+        species: '美國短毛貓 (American Shorthair) · 增長與 SEO 主管',
+        color: '#10b981',
+        status: 'approval',
+        efficiency: 97.2,
+        tasksDone: 8,
+        currentTask: '籌備 Dev.to 免費 API 自動教學文章排程，並優化工具頁尾 SaaS 聯盟推薦卡片。',
+        recentOutput: '📣 devto_seo_batch_01.json — 3 篇實用英文教學文（附自然外鏈）已就緒待批核。',
+        pingReplies: [
+          '喵～Fulvia 老闆！Dev.to 自動同步發文準備就緒，批核後每次上新工具都會自動吸高權重外鏈！',
+          '報告 CEO：剛幫頁尾推薦卡加入「免費試用自動化報價」軟性 CTA，點擊率預計升至 3.9%！',
+          'Grey Grey 辦事你放心！已經補齊全站 Open Graph 預覽圖，外國用家 Share 出嚟超專業。'
+        ]
+      },
+      qa: {
+        id: 'qa',
+        zone: 'ZONE D · 復核匯總單元',
+        name: 'Holiday',
+        species: '布偶貓 (Ragdoll) · 品管及營運主管',
+        color: '#a855f7',
+        status: 'idle',
+        efficiency: 99.8,
+        tasksDone: 12,
+        currentTask: '監控 $0 API 免費額度、檢查 FTC 聯盟合規聲明頁，並整理每週 CEO 營運摘要。',
+        recentOutput: '🛡️ health_audit_day01.log — 全站 0 死鏈，本月雲端與 API 開支精準維持 $0.00。',
+        pingReplies: [
+          'Fulvia 早安喵！Holiday 啱啱巡檢完 $0 API 額度同所有計算機公式，100% 正常零超支！',
+          '報告老闆：Affiliate Disclosure 同 Privacy Policy 已符合 PartnerStack 審核要求。',
+          '收到！已經將最新自然搜尋增長曲線寫入 Mission Control 右側大屏。'
+        ]
+      },
+      ceo: {
+        id: 'ceo',
+        zone: 'CENTER THRONE · CEO 總控台',
+        name: 'CEO Fulvia',
+        species: '人類女老闆 · 4 隻貓同事嘅最高決策者兼鏟屎官',
+        color: '#ec4899',
+        status: 'working',
+        efficiency: 100.0,
+        tasksDone: 99,
+        currentTask: '坐鎮賽博總控台審批重大商業決策，零額外成本指揮 4 隻 AI 貓同事 24/7 自動吸金賺罐罐錢。',
+        recentOutput: '👑 G-CORP 憲章：成本鎖死 $0，目標月收益突破 $20.00 交齊訂閱費兼買頂級罐罐！',
+        pingReplies: [
+          'Fulvia 大老闆自己拍自己膊頭 😎 飲啖賽博咖啡，睇住 Grey Grey、Earl Earl、Marcus 同 Holiday 幫你打工！',
+          '一切盡在掌握！記住撳上方「⚡ 模擬運作一日」或者批核左邊隊列，睇住成間貓貓公司自己滾錢。'
+        ]
+      }
+    };
+
+    const approvals = [
+      {
+        id: 101,
+        agentId: 'tech',
+        deptLabel: 'Earl Earl · 開發部',
+        badgeCls: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40',
+        title: '部署首批 5 個 Freelancer 報價微工具頁',
+        desc: '已完成純前端公式驗算與 RWD 排版，批核後自動推送至 GitHub Pages 並更新 sitemap.xml。'
+      },
+      {
+        id: 102,
+        agentId: 'strategy',
+        deptLabel: 'Marcus · 策略部',
+        badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-400/40',
+        title: '鎖定「不穩定收入理財＋稅務」藍海關鍵字',
+        desc: '歐美月搜 3,200+、競爭極低，建議優先加入下週自動生成隊列並對接 PartnerStack 30% 分潤。'
+      },
+      {
+        id: 103,
+        agentId: 'marketing',
+        deptLabel: 'Grey Grey · 市場部',
+        badgeCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+        title: '啟動 Dev.to 免費 API 自動教學文發佈',
+        desc: '首批 3 篇英文實戰教學已撰寫完畢，批核後每次上新工具即自動同步發佈吸取高權重外鏈。'
+      }
+    ];
+
+    const futureApprovals = [
+      {
+        agentId: 'qa',
+        deptLabel: 'Holiday · 品管部',
+        badgeCls: 'bg-purple-500/20 text-purple-300 border-purple-400/40',
+        title: '提交 PartnerStack 聯盟計劃審核申請',
+        desc: '全站已達 15+ 個工具頁並齊備 FTC 聯盟聲明與私隱政策，可一鍵遞交申請解鎖高佣金 SaaS 連結。'
+      },
+      {
+        agentId: 'marketing',
+        deptLabel: 'Grey Grey · 市場部',
+        badgeCls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+        title: 'A/B 測試工具頁尾 Ko-fi 隨緣打賞卡片',
+        desc: '加入「請 4 隻貓同事食罐罐」可愛互動按鈕，預計可額外提升 1.8% 零門檻打賞轉換率。'
+      },
+      {
+        agentId: 'tech',
+        deptLabel: 'Earl Earl · 開發部',
+        badgeCls: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40',
+        title: '升級 IndexNow 自動即時推送搜尋引擎',
+        desc: '每次新網頁 Deploy 後自動通知 Bing 與搜尋引擎即時收錄，縮短 SEO 考察期。'
+      }
+    ];
+
+    const execLogs = [
+      { time: '09:00', color: '#a855f7', text: '[Holiday] $0 API 免費額度體檢完成 (100%)' },
+      { time: '09:05', color: '#06b6d4', text: '[Earl Earl] 生成 5 個微工具頁，待批 #101' },
+      { time: '09:11', color: '#f59e0b', text: '[Marcus] 鎖定藍海關鍵字，開單 #102' },
+      { time: '09:18', color: '#10b981', text: '[Grey Grey] Dev.to 教學文就緒，待批 #103' }
+    ];
+
+    // =========================================================================
+    // 4. HTML5 CANVAS FX: NEON BOKEH, AMBIENT RAYS & FLOOR CIRCUIT DATA PULSES
+    // =========================================================================
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let bokehParticles = [];
+    let dataPackets = [];
+
+    // Circuit paths in normalized SVG coordinates (1440 x 820)
+    const circuitPaths = {
+      strategy: [{ x: 410, y: 522 }, { x: 580, y: 520 }, { x: 665, y: 450 }, { x: 665, y: 388 }],
+      tech:     [{ x: 1030, y: 522 }, { x: 860, y: 520 }, { x: 775, y: 450 }, { x: 775, y: 388 }],
+      marketing:[{ x: 345, y: 680 }, { x: 555, y: 680 }, { x: 685, y: 570 }, { x: 685, y: 388 }],
+      qa:       [{ x: 1095, y: 680 }, { x: 885, y: 680 }, { x: 755, y: 570 }, { x: 755, y: 388 }],
+      ceo:      [{ x: 720, y: 472 }, { x: 720, y: 388 }]
+    };
+
+    function resizeFxCanvas() {
+      const stage = document.getElementById('officeStage');
+      if (!stage) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = stage.clientWidth * dpr;
+      fxCanvas.height = stage.clientHeight * dpr;
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function svgToCanvasCoords(svgX, svgY) {
+      const svg = document.getElementById('officeSvg');
+      const stage = document.getElementById('officeStage');
+      const svgRect = svg.getBoundingClientRect();
+      const stageRect = stage.getBoundingClientRect();
+      // PreserveAspectRatio xMidYMid meet mapping
+      const scale = Math.min(svgRect.width / 1440, svgRect.height / 820);
+      const renderedW = 1440 * scale;
+      const renderedH = 820 * scale;
+      const offsetX = (svgRect.left - stageRect.left) + (svgRect.width - renderedW) / 2;
+      const offsetY = (svgRect.top - stageRect.top) + (svgRect.height - renderedH) / 2;
+      return { x: offsetX + svgX * scale, y: offsetY + svgY * scale };
+    }
+
+    function initBokeh() {
+      const colors = ['#06b6d4', '#ec4899', '#f59e0b', '#10b981', '#a855f7'];
+      bokehParticles = Array.from({ length: 34 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 3.2 + 1.1,
+        vy: -(Math.random() * 0.00028 + 0.0001),
+        vx: (Math.random() - 0.5) * 0.00012,
+        alpha: Math.random() * 0.45 + 0.15,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+    }
+
+    function spawnDataPulse(agentId, count = 1, reverse = false) {
+      const basePath = circuitPaths[agentId];
+      if (!basePath) return;
+      const pts = reverse ? [...basePath].reverse() : basePath;
+      const color = agents[agentId]?.color || '#06b6d4';
+      for (let i = 0; i < count; i++) {
+        dataPackets.push({
+          pts,
+          color,
+          t: -i * 0.16,
+          speed: 0.014 + Math.random() * 0.008,
+          size: count > 1 ? 5.2 : 4.2
+        });
+      }
+    }
+
+    function samplePolyline(pts, t) {
+      if (t <= 0) return pts[0];
+      if (t >= 1) return pts[pts.length - 1];
+      const totalSegs = pts.length - 1;
+      const scaled = t * totalSegs;
+      const idx = Math.min(totalSegs - 1, Math.floor(scaled));
+      const localT = scaled - idx;
+      return {
+        x: pts[idx].x + (pts[idx + 1].x - pts[idx].x) * localT,
+        y: pts[idx].y + (pts[idx + 1].y - pts[idx].y) * localT
+      };
+    }
+
+    let ambientPulseTimer = 0;
+    function renderFxLoop() {
+      const stage = document.getElementById('officeStage');
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      fxCtx.clearRect(0, 0, w, h);
+
+      // 1. Subtle Ambient Cyber Light Rays
+      fxCtx.save();
+      const rayGrad = fxCtx.createLinearGradient(w * 0.15, 0, w * 0.42, h * 0.75);
+      rayGrad.addColorStop(0, 'rgba(6, 182, 212, 0.055)');
+      rayGrad.addColorStop(1, 'rgba(6, 182, 212, 0)');
+      fxCtx.fillStyle = rayGrad;
+      fxCtx.beginPath();
+      fxCtx.moveTo(w * 0.12, 0);
+      fxCtx.lineTo(w * 0.28, 0);
+      fxCtx.lineTo(w * 0.48, h * 0.85);
+      fxCtx.lineTo(w * 0.28, h * 0.85);
+      fxCtx.closePath();
+      fxCtx.fill();
+
+      const rayGrad2 = fxCtx.createLinearGradient(w * 0.85, 0, w * 0.58, h * 0.75);
+      rayGrad2.addColorStop(0, 'rgba(236, 72, 153, 0.05)');
+      rayGrad2.addColorStop(1, 'rgba(236, 72, 153, 0)');
+      fxCtx.fillStyle = rayGrad2;
+      fxCtx.beginPath();
+      fxCtx.moveTo(w * 0.88, 0);
+      fxCtx.lineTo(w * 0.72, 0);
+      fxCtx.lineTo(w * 0.54, h * 0.85);
+      fxCtx.lineTo(w * 0.72, h * 0.85);
+      fxCtx.closePath();
+      fxCtx.fill();
+      fxCtx.restore();
+
+      // 2. Floating Neon Bokeh Particles
+      bokehParticles.forEach((p) => {
+        p.y += p.vy;
+        p.x += p.vx;
+        if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+        if (p.x < 0) p.x = 1;
+        if (p.x > 1) p.x = 0;
+
+        fxCtx.save();
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.fillStyle = p.color;
+        fxCtx.shadowColor = p.color;
+        fxCtx.shadowBlur = 12;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      });
+
+      // 3. Periodic Ambient Floor Circuit Packets
+      ambientPulseTimer++;
+      if (ambientPulseTimer % 70 === 0) {
+        const ids = ['strategy', 'tech', 'marketing', 'qa'];
+        spawnDataPulse(ids[Math.floor(Math.random() * ids.length)], 1, false);
+      }
+
+      // 4. Draw Active Glowing Floor Data Packets
+      for (let i = dataPackets.length - 1; i >= 0; i--) {
+        const pkt = dataPackets[i];
+        pkt.t += pkt.speed;
+        if (pkt.t >= 1.05) {
+          dataPackets.splice(i, 1);
+          continue;
+        }
+        if (pkt.t < 0) continue;
+
+        const svgPos = samplePolyline(pkt.pts, pkt.t);
+        const pos = svgToCanvasCoords(svgPos.x, svgPos.y);
+        const tailPosSvg = samplePolyline(pkt.pts, Math.max(0, pkt.t - 0.06));
+        const tailPos = svgToCanvasCoords(tailPosSvg.x, tailPosSvg.y);
+
+        fxCtx.save();
+        fxCtx.strokeStyle = pkt.color;
+        fxCtx.lineWidth = pkt.size * 0.8;
+        fxCtx.lineCap = 'round';
+        fxCtx.shadowColor = pkt.color;
+        fxCtx.shadowBlur = 14;
+        fxCtx.beginPath();
+        fxCtx.moveTo(tailPos.x, tailPos.y);
+        fxCtx.lineTo(pos.x, pos.y);
+        fxCtx.stroke();
+
+        fxCtx.fillStyle = '#ffffff';
+        fxCtx.beginPath();
+        fxCtx.arc(pos.x, pos.y, pkt.size * 0.55, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+
+      requestAnimationFrame(renderFxLoop);
+    }
+
+    // =========================================================================
+    // 5. UI & SCENE RENDERING
+    // =========================================================================
+    function mountChibiFigurines() {
+      ['strategy', 'tech', 'marketing', 'qa', 'ceo'].forEach((id) => {
+        const mount = document.getElementById(`chibi-mount-${id}`);
+        if (mount) mount.innerHTML = buildChibiSVG(id);
+      });
+    }
+
+    function getAgentStatusMeta(agentId) {
+      const ag = agents[agentId];
+      const hasPending = approvals.some((a) => a.agentId === agentId);
+      if (hasPending || ag.status === 'approval') {
+        return { key: 'approval', label: '待 CEO 批核', dot: '#f59e0b', pillBg: 'bg-amber-500/20 text-amber-300 border border-amber-400/40' };
+      }
+      if (ag.status === 'working') {
+        return { key: 'working', label: '運作中', dot: '#10b981', pillBg: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' };
+      }
+      return { key: 'idle', label: '待機中', dot: '#94a3b8', pillBg: 'bg-slate-700/60 text-slate-300 border border-slate-600/60' };
+    }
+
+    function renderZonePlatesAndStates() {
+      ['strategy', 'tech', 'marketing', 'qa'].forEach((id) => {
+        const ag = agents[id];
+        const meta = getAgentStatusMeta(id);
+        const zoneEl = document.getElementById(`zone-${id}`);
+        if (zoneEl) {
+          zoneEl.classList.remove('state-working', 'state-approval', 'state-idle');
+          zoneEl.classList.add(`state-${meta.key}`);
+        }
+        const plate = document.getElementById(`plate-${id}`);
+        if (plate) {
+          const borderHex = meta.key === 'approval' ? '#f59e0b' : ag.color;
+          plate.innerHTML = `
+            <rect x="-76" y="-15" width="152" height="28" rx="14" fill="rgba(7,11,25,0.9)" stroke="${borderHex}" stroke-width="1.5" />
+            <circle cx="-61" cy="-1" r="4" fill="${meta.dot}" class="led-beacon" />
+            <text x="-50" y="3" font-size="11" font-weight="800" fill="#ffffff">${ag.name}</text>
+            <text x="66" y="3" text-anchor="end" font-size="10" font-weight="700" fill="${meta.dot}">${meta.label}</text>
+          `;
+        }
+      });
+    }
+
+    function renderMissionControlAndHud() {
+      const pct = Math.min(100, Math.round((state.revenue / state.goal) * 100));
+      const hudDay = document.getElementById('hudDay');
+      const hudRevText = document.getElementById('hudRevText');
+      const hudRevBar = document.getElementById('hudRevBar');
+      if (hudDay) hudDay.textContent = `Day ${state.day}`;
+      if (hudRevText) hudRevText.textContent = `$${state.revenue.toFixed(2)} / $${state.goal.toFixed(2)}`;
+      if (hudRevBar) hudRevBar.style.width = `${pct}%`;
+
+      const hudTools = document.getElementById('hudToolsCount');
+      const hudVisitors = document.getElementById('hudVisitorsCount');
+      if (hudTools) hudTools.textContent = `${state.toolsCount}`;
+      if (hudVisitors) hudVisitors.textContent = state.visitors.toLocaleString();
+
+      // Giant Center Screen
+      document.getElementById('mcMissionTitle').textContent = state.activeMission;
+      document.getElementById('mcProgressPct').textContent = `${state.progressPct}%`;
+      document.getElementById('mcProgressBar').setAttribute('width', String(Math.round((state.progressPct / 100) * 336)));
+      document.getElementById('mcRevenueCounter').textContent = `$${state.revenue.toFixed(2)} / $${state.goal.toFixed(2)} 目標`;
+      document.getElementById('mcStatusBadge').textContent = state.revenue >= state.goal ? '★ 已達標保命!' : '● 全自動巡航';
+
+      // Giant Right Screen (Analytics + Sparkline)
+      document.getElementById('mcToolsCount').textContent = `${state.toolsCount} 頁`;
+      document.getElementById('mcVisitorsCount').textContent = state.visitors.toLocaleString();
+
+      const maxVal = Math.max(...state.sparkData, 100);
+      const pts = state.sparkData.map((v, i) => {
+        const x = 20 + (i / (state.sparkData.length - 1)) * 206;
+        const y = 172 - (v / maxVal) * 66;
+        return { x: Math.round(x), y: Math.round(y) };
+      });
+      const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+      const areaD = `${lineD} L ${pts[pts.length - 1].x} 178 L 20 178 Z`;
+      document.getElementById('sparklinePath').setAttribute('d', lineD);
+      document.getElementById('sparklineArea').setAttribute('d', areaD);
+      document.getElementById('sparklineDot').setAttribute('cx', pts[pts.length - 1].x);
+      document.getElementById('sparklineDot').setAttribute('cy', pts[pts.length - 1].y);
+
+      // Giant Left Screen (Execution Logs)
+      const logGroup = document.getElementById('screenLogGroup');
+      logGroup.innerHTML = execLogs.slice(0, 5).map((log, i) => {
+        const y = 50 + i * 31;
+        const shortText = log.text.length > 22 ? log.text.slice(0, 22) + '…' : log.text;
+        return `
+          <g transform="translate(12, ${y})">
+            <circle cx="4" cy="-3.5" r="3" fill="${log.color}" />
+            <text x="13" y="0" font-size="9.5" fill="#94a3b8">${log.time}</text>
+            <text x="44" y="0" font-size="10" fill="#e2e8f0">${shortText}</text>
+          </g>
+        `;
+      }).join('');
+    }
+
+    function renderApprovalDock() {
+      const container = document.getElementById('dockTabApprovals');
+      const badge = document.getElementById('dockApprovalBadge');
+      const edgeBadge = document.getElementById('edgeHandleBadge');
+      badge.textContent = approvals.length;
+      if (edgeBadge) {
+        edgeBadge.textContent = approvals.length;
+        edgeBadge.classList.toggle('opacity-40', approvals.length === 0);
+      }
+
+      if (approvals.length === 0) {
+        container.innerHTML = `
+          <div class="cyber-card rounded-xl p-5 text-center flex flex-col items-center justify-center gap-2.5">
+            <span class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 flex items-center justify-center text-base">✓</span>
+            <div>
+              <div class="text-xs font-bold text-white">全部 CEO 批核單已清空！</div>
+              <div class="text-[11px] text-slate-400 mt-1 leading-relaxed">4 位賽博公仔正全速運作中，撳右上「⚡ 模擬運作一日」睇下收益進度。</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = approvals.map((item) => `
+        <article id="dock-card-${item.id}" class="cyber-card rounded-xl p-3 flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${item.badgeCls}">${item.deptLabel}</span>
+              <span class="font-cyber text-[10px] text-slate-500">#${item.id}</span>
+            </div>
+            <h3 class="text-xs font-bold text-white leading-snug">${item.title}</h3>
+            <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="resolveApproval(${item.id}, true)" class="rounded-lg py-1.5 text-[11px] font-bold bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/45 transition cursor-pointer">✓ 批核</button>
+            <button onclick="resolveApproval(${item.id}, false)" class="rounded-lg py-1.5 text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-400/35 transition cursor-pointer">✕ 駁回</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function pushExecLog(color, text) {
+      const hh = String(9 + Math.floor(Math.random() * 11)).padStart(2, '0');
+      const mm = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+      execLogs.unshift({ time: `${hh}:${mm}`, color, text });
+      if (execLogs.length > 20) execLogs.pop();
+    }
+
+    function renderAll() {
+      renderZonePlatesAndStates();
+      renderMissionControlAndHud();
+      renderApprovalDock();
+      renderMeetingRoom();
+    }
+
+    // =========================================================================
+    // 5B. GITHUB AUTO-SYNC & LIVE CAT MEETING ROOM ENGINE
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function syncFromGitHubState() {
+      try {
+        const res = await fetch(`./data/company_state.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.day === 'number') state.day = data.day;
+        if (typeof data.revenue === 'number') state.revenue = data.revenue;
+        if (typeof data.goal === 'number') state.goal = data.goal;
+        if (typeof data.toolsCount === 'number') state.toolsCount = data.toolsCount;
+        if (typeof data.visitors === 'number') state.visitors = data.visitors;
+        if (data.activeMission) state.activeMission = data.activeMission;
+        if (Array.isArray(data.meeting_logs) && data.meeting_logs.length > 0) {
+          state.meetingLogs = data.meeting_logs;
+        }
+        if (Array.isArray(data.approvals)) {
+          approvals.length = 0;
+          data.approvals.forEach((item) => approvals.push(item));
+        }
+        state.githubSynced = true;
+        const syncEl = document.getElementById('syncStatusText');
+        if (syncEl) {
+          syncEl.textContent = `🟢 已同步 (${data.last_updated || 'GitHub'})`;
+          syncEl.className = 'text-cyan-300 font-semibold';
+        }
+        renderAll();
+      } catch (err) {
+        // Silently stay in local preview mode if data/company_state.json is not present
+      }
+    }
+
+    function renderMeetingRoom() {
+      const feed = document.getElementById('meetingFeed');
+      if (!feed) return;
+
+      const colorMap = {
+        strategy: 'border-amber-400/40 bg-amber-500/10 text-amber-200',
+        tech: 'border-cyan-400/40 bg-cyan-500/10 text-cyan-200',
+        marketing: 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200',
+        qa: 'border-purple-400/40 bg-purple-500/10 text-purple-200',
+        ceo: 'border-pink-400/50 bg-pink-500/15 text-pink-100'
+      };
+      const nameColorMap = {
+        strategy: 'text-amber-300',
+        tech: 'text-cyan-300',
+        marketing: 'text-emerald-300',
+        qa: 'text-purple-300',
+        ceo: 'text-pink-300'
+      };
+
+      feed.innerHTML = state.meetingLogs.slice(0, 6).map((session) => `
+        <div class="rounded-xl bg-slate-950/65 border border-slate-800/90 p-2.5 space-y-2">
+          <div class="flex items-center justify-between text-[10px] border-b border-slate-800/80 pb-1.5">
+            <span class="font-bold text-slate-200">🗂️ ${escapeHtml(session.topic)}</span>
+            <span class="font-cyber text-slate-500">${escapeHtml(session.time)}</span>
+          </div>
+          <div class="space-y-2">
+            ${(session.messages || []).map((m) => `
+              <div class="rounded-lg border px-2.5 py-2 ${colorMap[m.agent] || 'border-slate-700 bg-slate-900/70 text-slate-200'}">
+                <div class="text-[10px] font-extrabold ${nameColorMap[m.agent] || 'text-slate-300'} mb-0.5">${escapeHtml(m.name)}</div>
+                <div class="text-[11px] text-slate-100 leading-relaxed">${escapeHtml(m.text)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateApiBadge() {
+      const dot = document.getElementById('apiStatusDot');
+      const modeText = document.getElementById('meetingModeText');
+      if (state.apiKey) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        if (modeText) modeText.textContent = '🟢 已連線免費 Gemini AI（隨時同 4 隻貓即時開會）';
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        if (modeText) modeText.textContent = '⚪ 離線演示模式（右上 ⚙️ 貼入 Key 即啟用真 AI）';
+      }
+    }
+
+    function openSettingsModal() {
+      sfx.click();
+      const input = document.getElementById('apiKeyInput');
+      if (input) input.value = state.apiKey;
+      document.getElementById('settingsOverlay').classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      sfx.click();
+      document.getElementById('settingsOverlay').classList.remove('open');
+    }
+
+    function closeSettingsIfBackdrop(event) {
+      if (event.target.id === 'settingsOverlay') closeSettingsModal();
+    }
+
+    function saveApiKey() {
+      const val = (document.getElementById('apiKeyInput')?.value || '').trim();
+      if (!val) {
+        showToast('請先貼入有效嘅 Gemini API Key！', 'amber');
+        return;
+      }
+      state.apiKey = val;
+      localStorage.setItem('gcorp_gemini_api_key', val);
+      updateApiBadge();
+      closeSettingsModal();
+      sfx.approve();
+      showToast('🟢 已安全儲存 API Key！而家可以同 4 隻貓即時開會啦！', 'emerald');
+    }
+
+    function clearApiKey() {
+      state.apiKey = '';
+      localStorage.removeItem('gcorp_gemini_api_key');
+      const input = document.getElementById('apiKeyInput');
+      if (input) input.value = '';
+      updateApiBadge();
+      closeSettingsModal();
+      showToast('已清除本機 API Key，切回離線演示模式', 'cyan');
+    }
+
+    async function callGeminiForCatMeeting(userPrompt) {
+      const models = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+      const sysPrompt = `你是 G-CORP 的 4 隻 AI 貓咪高層團隊，老闆是 CEO Fulvia，公司堅持 $0 額外成本建立全球自動化賺錢業務。
+請根據 CEO Fulvia 的最新發言，模擬 4 隻貓依序互相接力討論（每一隻都要自然回應老闆或前面同事的說話），全部使用地道親切的香港廣東話，每隻貓限 65 字以內：
+1. strategy (Marcus，橘白貓，策略研究主管：數據控、搵藍海市場與高佣金方向)
+2. tech (Earl Earl，白色英短，全端開發主管：評估免費 GitHub Pages / 純前端網頁工具開發方案)
+3. marketing (Grey Grey，美短，增長與 SEO 主管：提出 $0 自然流量、SEO、Dev.to 或社群引流方法)
+4. qa (Holiday，布偶貓，品管及營運主管：嚴謹把關風險、鎖死 $0 成本並向 Fulvia 作總結)
+
+CEO Fulvia 剛剛發言：「${userPrompt}」
+
+請嚴格只輸出 JSON 陣列格式，不要加任何 Markdown 標記或額外文字，格式如下：
+[
+  {"agent":"strategy","name":"Marcus","text":"..."},
+  {"agent":"tech","name":"Earl Earl","text":"..."},
+  {"agent":"marketing","name":"Grey Grey","text":"..."},
+  {"agent":"qa","name":"Holiday","text":"..."}
+]`;
+
+      let lastErr = null;
+      for (const model of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: sysPrompt }] }],
+              generationConfig: { temperature: 0.8 }
+            })
+          });
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error('API 連線失敗');
+    }
+
+    function getOfflineDemoReplies(userPrompt) {
+      const shortTopic = userPrompt.length > 16 ? userPrompt.slice(0, 16) + '…' : userPrompt;
+      return [
+        { agent: 'strategy', name: 'Marcus', text: `收到 Fulvia！「${shortTopic}」我剛掃過歐美搜尋趨勢，建議切細去英文 Freelancer 垂直痛點，避開大站競爭。` },
+        { agent: 'tech', name: 'Earl Earl', text: `同意 Marcus！我用純前端 HTML/JS 寫出嚟，直接放免費 GitHub Pages 託管，速度極快又唔使俾伺服器錢。` },
+        { agent: 'marketing', name: 'Grey Grey', text: `等 Earl Earl 寫好我即刻配 3 篇 Dev.to 英文教學文帶自然外鏈，再用頁尾免費試用卡做變現！` },
+        { agent: 'qa', name: 'Holiday', text: `覆核完畢：全套方案開支 $0.00！（提示：按右上「⚙️ 連線」貼入免費 Gemini API Key 就可以解鎖真 AI 深度討論喵！）` }
+      ];
+    }
+
+    function quickMeetingPrompt(text) {
+      const input = document.getElementById('meetingInput');
+      if (input) input.value = text;
+      sendMeetingMessage(text);
+    }
+
+    function handleMeetingSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('meetingInput');
+      const text = (input?.value || '').trim();
+      if (!text) {
+        showToast('請先輸入想同 4 隻貓討論嘅話題！', 'amber');
+        return;
+      }
+      input.value = '';
+      sendMeetingMessage(text);
+    }
+
+    async function sendMeetingMessage(userText) {
+      if (state.isChatting) return;
+      state.isChatting = true;
+      sfx.dispatch();
+
+      const btn = document.getElementById('btnSendMeeting');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '🐾 4 隻貓正在熱烈討論中...';
+      }
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const newSession = {
+        day: state.day,
+        time: timeStr,
+        topic: 'CEO 即時會議',
+        messages: [{ agent: 'ceo', name: 'CEO Fulvia', text: userText }]
+      };
+      state.meetingLogs.unshift(newSession);
+      renderMeetingRoom();
+
+      let replies = [];
+      try {
+        if (state.apiKey) {
+          replies = await callGeminiForCatMeeting(userText);
+        } else {
+          await new Promise((r) => setTimeout(r, 550));
+          replies = getOfflineDemoReplies(userText);
+        }
+      } catch (err) {
+        showToast('連線失敗（請檢查 VPN 或 API Key），已改用離線回覆', 'amber');
+        replies = getOfflineDemoReplies(userText);
+      }
+
+      // Reveal each cat's message sequentially with neon pulse & typing burst!
+      for (let i = 0; i < replies.length; i++) {
+        const msg = replies[i];
+        await new Promise((r) => setTimeout(r, i === 0 ? 350 : 750));
+        newSession.messages.push(msg);
+        if (agents[msg.agent]) {
+          spawnDataPulse(msg.agent, 2, false);
+          triggerTypingBurst(msg.agent, 1400);
+          pushExecLog(agents[msg.agent].color, `[會議] ${msg.name} 已回應 CEO`);
+        }
+        sfx.click();
+        renderMeetingRoom();
+        renderMissionControlAndHud();
+      }
+
+      state.isChatting = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '💬 發言並叫 4 隻貓輪流討論';
+      }
+    }
+
+    function simulateDay() {
+      sfx.dayRun();
+      state.day += 1;
+
+      // Fire synchronized neon data pulses from all 4 zones to Mission Control
+      ['strategy', 'tech', 'marketing', 'qa'].forEach((id, i) => {
+        setTimeout(() => {
+          spawnDataPulse(id, 2, false);
+          triggerTypingBurst(id, 1700);
+        }, i * 110);
+      });
+
+      const addedTools = Math.random() < 0.65 ? 1 : 2;
+      const addedVisitors = Math.floor(Math.random() * 95) + 52;
+      state.toolsCount += addedTools;
+      state.visitors += addedVisitors;
+      state.progressPct = state.progressPct >= 96 ? 45 : Math.min(100, state.progressPct + 12);
+      state.sparkData = [...state.sparkData.slice(1), state.visitors];
+
+      ['strategy', 'tech', 'marketing', 'qa'].forEach((id) => {
+        const hasPending = approvals.some((a) => a.agentId === id);
+        if (!hasPending) agents[id].status = 'working';
+        agents[id].tasksDone += 1;
+      });
+
+      pushExecLog('#06b6d4', `[Day ${state.day}] Earl Earl 自動部署 +${addedTools} 個微工具`);
+      pushExecLog('#10b981', `[Day ${state.day}] 訪客升至 ${state.visitors.toLocaleString()} 人`);
+
+      // Spawn a realistic new CEO approval item occasionally
+      if (approvals.length < 3 && futureApprovals.length > 0 && state.day % 2 === 0) {
+        const next = futureApprovals.shift();
+        const spawned = { id: state.nextIssueId++, ...next };
+        approvals.unshift(spawned);
+        agents[spawned.agentId].status = 'approval';
+        pushExecLog('#f59e0b', `[新批核] #${spawned.id} ${spawned.title}`);
+      }
+
+      // Simulate affiliate / Ko-fi revenue
+      if (state.day >= 2 && Math.random() < 0.74) {
+        const isSaas = Math.random() < 0.52;
+        const earned = isSaas ? 7.50 : 3.00;
+        state.revenue = +(state.revenue + earned).toFixed(2);
+        pushExecLog('#34d399', isSaas ? `[入帳] SaaS 持續分潤 +$${earned.toFixed(2)}` : `[入帳] Ko-fi 打賞 +$${earned.toFixed(2)}`);
+
+        if (state.revenue >= state.goal && !state.goalHit) {
+          state.goalHit = true;
+          setTimeout(() => sfx.goalHit(), 220);
+          showToast(`🎉 恭喜 CEO！月收益達 $${state.revenue.toFixed(2)}，已突破 $20.00 目標！`, 'emerald');
+        } else {
+          showToast(`⚡ Day ${state.day} 完成 · 自動入帳 +$${earned.toFixed(2)}`, 'emerald');
+        }
+      } else {
+        showToast(`⚡ Day ${state.day} 運作完成 · 新增 ${addedTools} 個微工具頁`, 'cyan');
+      }
+
+      renderAll();
+      if (state.activeDrawerId) populateInspector(state.activeDrawerId);
+    }
+
+    function switchDockTab(tab) {
+      sfx.click();
+      state.dockTab = tab;
+      if (state.dockCollapsed) toggleDock();
+
+      const tabApp = document.getElementById('dockTabApprovals');
+      const tabMeet = document.getElementById('dockTabMeeting');
+      const tabCmd = document.getElementById('dockTabCommand');
+      const btnApp = document.getElementById('tabBtnApprovals');
+      const btnMeet = document.getElementById('tabBtnMeeting');
+      const btnCmd = document.getElementById('tabBtnCommand');
+
+      const inactiveCls = 'px-2 py-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 bg-slate-900/65 text-slate-400 hover:text-slate-200 border border-transparent transition cursor-pointer';
+      tabApp.classList.add('hidden');
+      tabMeet.classList.add('hidden');
+      tabCmd.classList.add('hidden');
+      btnApp.className = inactiveCls;
+      btnMeet.className = inactiveCls;
+      btnCmd.className = inactiveCls;
+
+      if (tab === 'approvals') {
+        tabApp.classList.remove('hidden');
+        btnApp.className = 'px-2 py-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 bg-cyan-500/20 text-cyan-200 border border-cyan-400/45 transition cursor-pointer';
+      } else if (tab === 'meeting') {
+        tabMeet.classList.remove('hidden');
+        btnMeet.className = 'px-2 py-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 bg-emerald-500/20 text-emerald-200 border border-emerald-400/45 transition cursor-pointer';
+      } else {
+        tabCmd.classList.remove('hidden');
+        btnCmd.className = 'px-2 py-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1 bg-pink-500/20 text-pink-200 border border-pink-400/45 transition cursor-pointer';
+      }
+    }
+
+    function toggleDock() {
+      sfx.click();
+      state.dockCollapsed = !state.dockCollapsed;
+      const dock = document.getElementById('commandDock');
+      const handle = document.getElementById('leftEdgeHandle');
+      dock.classList.toggle('collapsed', state.dockCollapsed);
+      if (handle) handle.classList.toggle('visible', state.dockCollapsed);
+      setTimeout(resizeFxCanvas, 380);
+    }
+
+    function dispatchCommand(deptId, text) {
+      const cleanText = (text || '').trim();
+      if (!cleanText) return;
+
+      sfx.dispatch();
+      const targets = deptId === 'all' ? ['strategy', 'tech', 'marketing', 'qa'] : [deptId];
+      targets.forEach((id, i) => {
+        setTimeout(() => {
+          spawnDataPulse(id, 2, true);
+          spawnDataPulse(id, 2, false);
+          triggerTypingBurst(id, 2100);
+          if (agents[id]) {
+            agents[id].status = 'working';
+            agents[id].currentTask = `執行 CEO 指令：${cleanText}`;
+            agents[id].tasksDone += 1;
+          }
+        }, i * 90);
+      });
+
+      state.activeMission = cleanText.length > 22 ? cleanText.slice(0, 22) + '…' : cleanText;
+      state.progressPct = Math.min(100, Math.max(25, state.progressPct + 8));
+
+      const targetLabel = deptId === 'all' ? '全部門' : (agents[deptId]?.name || deptId);
+      pushExecLog('#ec4899', `[CEO➔${targetLabel}] ${cleanText}`);
+      showToast(`📡 指令已派發至 ${targetLabel}！`, 'pink');
+
+      renderAll();
+      if (state.activeDrawerId) populateInspector(state.activeDrawerId);
+    }
+
+    function quickCommand(deptId, text) {
+      dispatchCommand(deptId, text);
+    }
+
+    function handleCommandSubmit(event) {
+      event.preventDefault();
+      const deptSelect = document.getElementById('cmdTargetDept');
+      const inputEl = document.getElementById('cmdInput');
+      const text = inputEl.value.trim();
+      if (!text) {
+        showToast('請先輸入要派發俾 AI 同事嘅指令！', 'amber');
+        inputEl.focus();
+        return;
+      }
+      dispatchCommand(deptSelect.value, text);
+      inputEl.value = '';
+    }
+
+    function openInspector(agentId) {
+      if (!agents[agentId]) return;
+      sfx.click();
+      state.activeDrawerId = agentId;
+      populateInspector(agentId);
+      document.getElementById('inspectorOverlay').classList.add('open');
+      spawnDataPulse(agentId, 1, false);
+    }
+
+    function populateInspector(agentId) {
+      const ag = agents[agentId];
+      if (!ag) return;
+      const meta = agentId === 'ceo'
+        ? { label: '最高統帥', pillBg: 'bg-pink-500/20 text-pink-300 border border-pink-400/40' }
+        : getAgentStatusMeta(agentId);
+
+      document.getElementById('drawerZoneTag').textContent = ag.zone;
+      document.getElementById('drawerPortraitGlow').style.backgroundColor = ag.color;
+      document.getElementById('drawerPortraitSvg').innerHTML = buildChibiSVG(agentId);
+      document.getElementById('drawerName').textContent = ag.name;
+
+      const statusEl = document.getElementById('drawerStatusPill');
+      statusEl.textContent = meta.label;
+      statusEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold ${meta.pillBg}`;
+
+      document.getElementById('drawerRole').textContent = ag.species;
+      document.getElementById('drawerEffText').textContent = `${ag.efficiency.toFixed(1)}%`;
+      document.getElementById('drawerEffBar').style.width = `${ag.efficiency}%`;
+      document.getElementById('drawerTaskCount').textContent = `${ag.tasksDone} 項`;
+      document.getElementById('drawerCurrentTask').textContent = ag.currentTask;
+      document.getElementById('drawerRecentOutput').textContent = ag.recentOutput;
+
+      const replyBox = document.getElementById('drawerPingReply');
+      replyBox.classList.add('hidden');
+      replyBox.textContent = '';
+    }
+
+    function closeInspector() {
+      sfx.click();
+      state.activeDrawerId = null;
+      document.getElementById('inspectorOverlay').classList.remove('open');
+    }
+
+    function closeInspectorIfBackdrop(event) {
+      if (event.target.id === 'inspectorOverlay') {
+        closeInspector();
+      }
+    }
+
+    function pingActiveAgent() {
+      const id = state.activeDrawerId;
+      const ag = agents[id];
+      if (!ag) return;
+
+      sfx.dispatch();
+      spawnDataPulse(id, 2, false);
+      triggerTypingBurst(id, 1500);
+
+      const replies = ag.pingReplies || ['收到 CEO 指示，正全速執行中！'];
+      const reply = replies[Math.floor(Math.random() * replies.length)];
+      const replyBox = document.getElementById('drawerPingReply');
+      replyBox.textContent = `💬 ${ag.name} 回覆：「${reply}」`;
+      replyBox.classList.remove('hidden');
+
+      pushExecLog(ag.color, `[匯報] ${ag.name} 已回應 CEO 巡房`);
+      renderMissionControlAndHud();
+    }
+
+    function showToast(message, tone = 'cyan') {
+      const root = document.getElementById('toastRoot');
+      if (!root) return;
+      const toneStyles = {
+        cyan: 'border-cyan-400/50 text-cyan-100 shadow-[0_0_24px_rgba(6,182,212,0.35)]',
+        emerald: 'border-emerald-400/55 text-emerald-100 shadow-[0_0_24px_rgba(16,185,129,0.38)]',
+        pink: 'border-pink-400/55 text-pink-100 shadow-[0_0_24px_rgba(236,72,153,0.35)]',
+        amber: 'border-amber-400/55 text-amber-100 shadow-[0_0_24px_rgba(245,158,11,0.35)]'
+      };
+      const toast = document.createElement('div');
+      toast.className = `cyber-toast cyber-glass px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap border ${toneStyles[tone] || toneStyles.cyan}`;
+      toast.textContent = message;
+      root.innerHTML = '';
+      root.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentNode === root) root.removeChild(toast);
+      }, 3250);
+    }
+
+    // =========================================================================
+    // 7. BOOTSTRAP ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('resize', resizeFxCanvas);
+
+    window.onload = function () {
+      try {
+        mountChibiFigurines();
+        updateApiBadge();
+        renderAll();
+        syncFromGitHubState();
+        resizeFxCanvas();
+        initBokeh();
+        renderFxLoop();
+        const stageEl = document.getElementById('officeStage');
+        if (stageEl && typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(() => resizeFxCanvas()).observe(stageEl);
+        }
+      } catch (err) {
+        console.error('G-CORP AI HQ initialization error:', err);
+      }
+    };
+  </script>
+</body>
+</html>
