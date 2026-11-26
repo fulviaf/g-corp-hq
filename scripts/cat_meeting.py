@@ -119,6 +119,22 @@ def main():
     # 更新狀態檔（保留最近 10 場會議與最新 5 張批核單）
     state["last_updated"] = now_str
     state["activeMission"] = new_approval["title"]
+
+    # 自動實數 tools/ 資料夾內真正已上線嘅微工具 .html 檔案數量（拒絕假數）
+    tools_dir = "tools"
+    if os.path.isdir(tools_dir):
+        real_tools_count = len([f for f in os.listdir(tools_dir) if f.endswith(".html")])
+    else:
+        real_tools_count = 0
+    state["toolsCount"] = real_tools_count
+
+    # 確保訪客與收益維持真實紀錄（未對接統計前誠實保持 0）
+    real_visitors = int(state.get("visitors", 0))
+    state["visitors"] = real_visitors
+    spark = state.get("sparkData", [0, 0, 0, 0, 0, 0, 0])
+    spark = (spark + [real_visitors])[-7:]
+    state["sparkData"] = spark
+
     state.setdefault("meeting_logs", []).insert(
         0,
         {
