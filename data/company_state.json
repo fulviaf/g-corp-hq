@@ -1,0 +1,32 @@
+{
+  "day": 1,
+  "last_updated": "2026-11-26 18:00 HKT",
+  "revenue": 0.0,
+  "goal": 20.0,
+  "toolsCount": 5,
+  "visitors": 128,
+  "activeMission": "籌備第一次 4 隻貓高層方向討論會",
+  "meeting_logs": [
+    {
+      "day": 1,
+      "time": "2026-11-26 18:00 HKT",
+      "topic": "G-CORP 正式開張！",
+      "messages": [
+        { "agent": "strategy", "name": "Marcus", "text": "喵！各位同事好，Fulvia 老闆已經起好總部，我哋準備好開第一次會度賺錢方向！" },
+        { "agent": "tech", "name": "Earl Earl", "text": "收到！我隻白色肉球已經放喺 Keyboard 上面，隨時準備寫 $0 成本自動化工具。" },
+        { "agent": "marketing", "name": "Grey Grey", "text": "SEO 同外鏈攻略交俾我，保證唔使老闆出多一毫子廣告費！" },
+        { "agent": "qa", "name": "Holiday", "text": "確認今日雲端同 API 開支：$0.00，隨時可以啟動自動開會流程。" }
+      ]
+    }
+  ],
+  "approvals": [
+    {
+      "id": 101,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "召開首次 4 隻貓方向腦震盪會議",
+      "desc": "由 4 隻貓同事自動討論 3 個 $0 全球賺錢方向，並提交可行性報告俾 CEO Fulvia 拍板。"
+    }
+  ]
+}
