@@ -1,0 +1,38 @@
+name: G-CORP Daily Cat Meeting
+
+on:
+  schedule:
+    # 每日香港時間早上 09:00 自動開會 (UTC 01:00)
+    - cron: '0 1 * * *'
+  workflow_dispatch: # 容許 CEO 隨時手動撳掣即刻叫佢哋開會！
+
+permissions:
+  contents: write
+
+jobs:
+  cat-meeting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 打開公司總部檔案
+        uses: actions/checkout@v4
+
+      - name: 準備 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安裝免費 Gemini SDK
+        run: pip install -q google-genai
+
+      - name: 召開 4 隻貓自動會議
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/cat_meeting.py
+
+      - name: 儲存會議紀錄並同步至 Office
+        run: |
+          git config user.name "G-CORP AI Cats"
+          git config user.email "cats@g-corp.ai"
+          git add data/company_state.json
+          git diff --staged --quiet || git commit -m "🐱 自動完成貓咪高層會議紀錄更新"
+          git push
