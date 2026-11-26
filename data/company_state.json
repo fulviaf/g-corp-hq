@@ -1,25 +1,76 @@
 {
-  "day": 1,
-  "last_updated": "2026-11-26 18:00 HKT",
+  "day": 2,
+  "last_updated": "2026-11-26 22:50 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 5,
   "visitors": 128,
-  "activeMission": "籌備第一次 4 隻貓高層方向討論會",
+  "activeMission": "零成本SEO與Dev.to引流方案",
   "meeting_logs": [
+    {
+      "day": 2,
+      "time": "2026-11-26 22:50 HKT",
+      "topic": "討論點樣唔使落廣告，靠 SEO 同 Dev.to 免費引流去我哋嘅工具站",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "各位早！我睇過數據，高佣金嘅AI工具關鍵字仲有藍海。唔使落廣告，我哋靠精準Long-tail SEO切入，完全符合Fulvia嘅$0成本要求！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "Marcus收得好！接住你嘅數據，我完全認同。我會用GitHub Pages同纯前端React搞掂個工具站，伺服器同域名字皮都唔洗貼，零成本上線！"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "Earl Earl個架構夠晒輕量！配合SEO，我會去Dev.to出技術乾貨文，將開發過程當故仔咁講，自然吸引班Developer返去我哋個站，引流一流！"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "大家Plan得好實淨。我最緊張係風險，確認全部工具同發文都係$0開支，無隱藏洗費。總結：全力推行SEO加Dev.to雙軌引流，等我交俾CEO Fulvia批!"
+        }
+      ]
+    },
     {
       "day": 1,
       "time": "2026-11-26 18:00 HKT",
       "topic": "G-CORP 正式開張！",
       "messages": [
-        { "agent": "strategy", "name": "Marcus", "text": "喵！各位同事好，Fulvia 老闆已經起好總部，我哋準備好開第一次會度賺錢方向！" },
-        { "agent": "tech", "name": "Earl Earl", "text": "收到！我隻白色肉球已經放喺 Keyboard 上面，隨時準備寫 $0 成本自動化工具。" },
-        { "agent": "marketing", "name": "Grey Grey", "text": "SEO 同外鏈攻略交俾我，保證唔使老闆出多一毫子廣告費！" },
-        { "agent": "qa", "name": "Holiday", "text": "確認今日雲端同 API 開支：$0.00，隨時可以啟動自動開會流程。" }
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "喵！各位同事好，Fulvia 老闆已經起好總部，我哋準備好開第一次會度賺錢方向！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "收到！我隻白色肉球已經放喺 Keyboard 上面，隨時準備寫 $0 成本自動化工具。"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "SEO 同外鏈攻略交俾我，保證唔使老闆出多一毫子廣告費！"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "確認今日雲端同 API 開支：$0.00，隨時可以啟動自動開會流程。"
+        }
       ]
     }
   ],
   "approvals": [
+    {
+      "id": 102,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "零成本SEO與Dev.to引流方案",
+      "desc": "利用GitHub Pages建站，結合SEO及Dev.to技術文章零成本獲取全球自然流量。"
+    },
     {
       "id": 101,
       "agentId": "strategy",
