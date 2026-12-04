@@ -1,12 +1,39 @@
 {
-  "day": 7,
-  "last_updated": "2026-12-03 06:10 HKT",
+  "day": 8,
+  "last_updated": "2026-12-04 09:33 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 0,
   "visitors": 0,
-  "activeMission": "零成本AI工具導航變現方案",
+  "activeMission": "ADHD衝動消費冷靜計算機",
   "meeting_logs": [
+    {
+      "day": 8,
+      "time": "2026-12-04 09:33 HKT",
+      "topic": "為 2027 新年旺季構思 1 個低競爭高流量嘅 ADHD / 理財免費計算機",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "大家早！我睇咗2027年數據，ADHD理財係藍海。好多成人患者衝動消費，呢個「ADHD衝動消費冷靜期計算機」絕對夠高流量兼高佣金！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "Marcus度橋掂呀！技術交畀我，用純JS加GitHub Pages搞掂，零伺服器成本，閃電上線！"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "Earl講得啱！我會去Reddit ADHD板同Dev.to出文，標題寫「點樣幫自己個腦剎車」，靠SEO同社群免費洗版引流！"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "好，我嚴格把關，完全零額外成本！免伺服器兼免API費，即刻整好交俾老闆Fulvia批核！"
+        }
+      ]
+    },
     {
       "day": 7,
       "time": "2026-12-03 06:10 HKT",
@@ -226,6 +253,14 @@
   ],
   "approvals": [
     {
+      "id": 109,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "ADHD衝動消費冷靜計算機",
+      "desc": "利用GitHub Pages與免費社群SEO引流，打造零成本高流量理財工具。"
+    },
+    {
       "id": 108,
       "agentId": "strategy",
       "deptLabel": "Marcus · 策略部",
@@ -256,14 +291,6 @@
       "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
       "title": "ADHD衝動消費計算機",
       "desc": "利用GitHub Pages免費開發，透過Reddit與SEO零成本引流，攻陷2027旺季。"
-    },
-    {
-      "id": 104,
-      "agentId": "strategy",
-      "deptLabel": "Marcus · 策略部",
-      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
-      "title": "SaaS分潤自動化賺錢方案",
-      "desc": "利用GitHub Pages建免費SaaS推介網，透過Dev.to與Reddit零成本引流賺取首筆分潤。"
     }
   ],
   "sparkData": [
