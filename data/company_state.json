@@ -1,12 +1,39 @@
 {
-  "day": 9,
-  "last_updated": "2026-12-05 16:33 HKT",
+  "day": 10,
+  "last_updated": "2026-12-06 16:19 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 0,
   "visitors": 0,
-  "activeMission": "零成本歐美自由工作者微工具",
+  "activeMission": "零成本Dev.to與SEO引流方案",
   "meeting_logs": [
+    {
+      "day": 10,
+      "time": "2026-12-06 16:19 HKT",
+      "topic": "討論點樣唔使落廣告，靠 SEO 同 Dev.to 免費引流去我哋嘅工具站",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "各位早！Day 10 喇。我睇過數據，Developer 類免費工具站嘅長尾 keyword 勁易食到自然流量，而且附帶嘅 affiliate 佣金超高，絕對係藍海！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "Marcus 夫子真係醒。完全唔洗租 Server，我直接用 GitHub Pages 加 Static React 搞掂，0 蚊成本，載入快到飛起，SEO 仲要極度友好添！"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "Earl Earl 技術完美配合！我會去 Dev.to 寫教學文，順手將工具植入去。再做好 Meta Tag 同 Schema，班 IT 友自己會幫手 share，完全零廣告費吸客。"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "聽落好穩陣。我做最後把關：GitHub 零伺服器開支，Dev.to 零推廣預算，完美符合 Fulvia 嘅 $0 政策。我即刻批準去馬！"
+        }
+      ]
+    },
     {
       "day": 9,
       "time": "2026-12-05 16:33 HKT",
@@ -249,36 +276,17 @@
           "text": "大家Plan得好實淨。我最緊張係風險，確認全部工具同發文都係$0開支，無隱藏洗費。總結：全力推行SEO加Dev.to雙軌引流，等我交俾CEO Fulvia批!"
         }
       ]
-    },
-    {
-      "day": 1,
-      "time": "2026-11-26 18:00 HKT",
-      "topic": "G-CORP 正式開張！",
-      "messages": [
-        {
-          "agent": "strategy",
-          "name": "Marcus",
-          "text": "喵！各位同事好，Fulvia 老闆已經起好總部，我哋準備好開第一次會度賺錢方向！"
-        },
-        {
-          "agent": "tech",
-          "name": "Earl Earl",
-          "text": "收到！我隻白色肉球已經放喺 Keyboard 上面，隨時準備寫 $0 成本自動化工具。"
-        },
-        {
-          "agent": "marketing",
-          "name": "Grey Grey",
-          "text": "SEO 同外鏈攻略交俾我，保證唔使老闆出多一毫子廣告費！"
-        },
-        {
-          "agent": "qa",
-          "name": "Holiday",
-          "text": "確認今日雲端同 API 開支：$0.00，隨時可以啟動自動開會流程。"
-        }
-      ]
     }
   ],
   "approvals": [
+    {
+      "id": 111,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "零成本Dev.to與SEO引流方案",
+      "desc": "利用GitHub Pages架設免費工具站，配合Dev.to技術文章與SEO優化，零廣告費捕獲高佣金流量。"
+    },
     {
       "id": 110,
       "agentId": "strategy",
@@ -310,14 +318,6 @@
       "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
       "title": "零成本SEO及Dev.to引流方案",
       "desc": "架設GitHub Pages工具站，透過Dev.to與技術社群發布實用教學文章，達至$0成本全球自動引流。"
-    },
-    {
-      "id": 106,
-      "agentId": "strategy",
-      "deptLabel": "Marcus · 策略部",
-      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
-      "title": "零成本歐美免費微工具開發方案",
-      "desc": "利用GitHub Pages架設免伺服器微工具，零成本結合社群SEO吸納歐美自由工作者自然流量。"
     }
   ],
   "sparkData": [
