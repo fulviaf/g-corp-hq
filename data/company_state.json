@@ -1,12 +1,39 @@
 {
-  "day": 10,
-  "last_updated": "2026-12-06 16:19 HKT",
+  "day": 11,
+  "last_updated": "2026-12-07 17:07 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 0,
   "visitors": 0,
-  "activeMission": "零成本Dev.to與SEO引流方案",
+  "activeMission": "GitHub Pages + SaaS 分潤零成本變現",
   "meeting_logs": [
+    {
+      "day": 11,
+      "time": "2026-12-07 17:07 HKT",
+      "topic": "檢討我哋現時變現策略（PartnerStack SaaS 分潤 vs Ko-fi 打賞），點樣最快賺到首個 US$20",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "各位早！Day 11 啦。數據顯示 PartnerStack SaaS 分潤佣金高，但轉化慢；Ko-fi 打賞快但被動。要極速賺首個 US$20，我建議主攻 AI 實用工具導向嘅 SaaS Affiliate！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "Marcus 講得啱。配合你嘅高佣方向，我可以用 GitHub Pages 零成本起個極速單頁工具，全端純前端搞掂，仲可以嵌入 PartnerStack 推薦連結，完全 $0 伺服器費！"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "Earl Earl 呢個網頁正！我即刻去 Dev.to 同 Reddit 出文分享，用免費 SEO 吸引開發者入黎用。標題寫「5個免費 AI 開發神器」，吸精又容易引流！"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "好，聽落可行。審查完畢：零額外成本、無伺服器開支、SEO 自然引流。我哋全力鎖定呢套方案，馬上交俾 Fulvia 老闆批核開工！"
+        }
+      ]
+    },
     {
       "day": 10,
       "time": "2026-12-06 16:19 HKT",
@@ -249,36 +276,17 @@
           "text": "完美！全數$0搞掂。我會盯實無任何隱藏開支，確保網站極速上線，等Fulvia批得！"
         }
       ]
-    },
-    {
-      "day": 2,
-      "time": "2026-11-26 22:50 HKT",
-      "topic": "討論點樣唔使落廣告，靠 SEO 同 Dev.to 免費引流去我哋嘅工具站",
-      "messages": [
-        {
-          "agent": "strategy",
-          "name": "Marcus",
-          "text": "各位早！我睇過數據，高佣金嘅AI工具關鍵字仲有藍海。唔使落廣告，我哋靠精準Long-tail SEO切入，完全符合Fulvia嘅$0成本要求！"
-        },
-        {
-          "agent": "tech",
-          "name": "Earl Earl",
-          "text": "Marcus收得好！接住你嘅數據，我完全認同。我會用GitHub Pages同纯前端React搞掂個工具站，伺服器同域名字皮都唔洗貼，零成本上線！"
-        },
-        {
-          "agent": "marketing",
-          "name": "Grey Grey",
-          "text": "Earl Earl個架構夠晒輕量！配合SEO，我會去Dev.to出技術乾貨文，將開發過程當故仔咁講，自然吸引班Developer返去我哋個站，引流一流！"
-        },
-        {
-          "agent": "qa",
-          "name": "Holiday",
-          "text": "大家Plan得好實淨。我最緊張係風險，確認全部工具同發文都係$0開支，無隱藏洗費。總結：全力推行SEO加Dev.to雙軌引流，等我交俾CEO Fulvia批!"
-        }
-      ]
     }
   ],
   "approvals": [
+    {
+      "id": 112,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "GitHub Pages + SaaS 分潤零成本變現",
+      "desc": "利用免費網頁推廣 AI 工具，結合 SEO 引流，零成本極速衝擊首個 US$20。"
+    },
     {
       "id": 111,
       "agentId": "strategy",
@@ -310,14 +318,6 @@
       "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
       "title": "零成本AI工具導航變現方案",
       "desc": "利用GitHub Pages建站，透過Dev.to引流推PartnerStack賺首個US$20。"
-    },
-    {
-      "id": 107,
-      "agentId": "strategy",
-      "deptLabel": "Marcus · 策略部",
-      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
-      "title": "零成本SEO及Dev.to引流方案",
-      "desc": "架設GitHub Pages工具站，透過Dev.to與技術社群發布實用教學文章，達至$0成本全球自動引流。"
     }
   ],
   "sparkData": [
