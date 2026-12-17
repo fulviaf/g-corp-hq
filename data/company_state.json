@@ -1,12 +1,39 @@
 {
-  "day": 20,
-  "last_updated": "2026-12-16 19:57 HKT",
+  "day": 21,
+  "last_updated": "2026-12-17 14:43 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 0,
   "visitors": 0,
-  "activeMission": "ADHD新年衝動理財計算機",
+  "activeMission": "歐美微工具零成本量產方案",
   "meeting_logs": [
+    {
+      "day": 21,
+      "time": "2026-12-17 14:43 HKT",
+      "topic": "發掘 3 個 $0 成本、歐美 Freelancer 最急需嘅英文免費微工具點子",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "各位早！我睇咗海外數據，歐美freelancer最急需嘅係『一鍵生成Invoice』、『去背加浮水印』同『Markdown轉PDF』，完全係高頻剛需！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "收到Marcus嘅方向！呢三個工具純用HTML加JS，全部可以塞落單一檔案入面，擺上GitHub Pages免費托管，server cost 係 $0，話咁快搞掂！"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "Earl Earl技術一流！我會去Dev.to寫『How I built this free tool』，再擺去Product Hunt，靠SEO同社群白嫖自然流量，宣傳費都慳返！"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "大家諗得好周全。確認全部工具無外置API收費，server用免費GitHub，風險為零。我會即刻整合，等老闆Fulvia批核！"
+        }
+      ]
+    },
     {
       "day": 20,
       "time": "2026-12-16 19:57 HKT",
@@ -249,36 +276,17 @@
           "text": "完全零成本合規！冇後端零私隱風險，鎖死純前端靜態頁加 Affiliate 連結，即刻送俾老闆批！"
         }
       ]
-    },
-    {
-      "day": 11,
-      "time": "2026-12-07 17:07 HKT",
-      "topic": "檢討我哋現時變現策略（PartnerStack SaaS 分潤 vs Ko-fi 打賞），點樣最快賺到首個 US$20",
-      "messages": [
-        {
-          "agent": "strategy",
-          "name": "Marcus",
-          "text": "各位早！Day 11 啦。數據顯示 PartnerStack SaaS 分潤佣金高，但轉化慢；Ko-fi 打賞快但被動。要極速賺首個 US$20，我建議主攻 AI 實用工具導向嘅 SaaS Affiliate！"
-        },
-        {
-          "agent": "tech",
-          "name": "Earl Earl",
-          "text": "Marcus 講得啱。配合你嘅高佣方向，我可以用 GitHub Pages 零成本起個極速單頁工具，全端純前端搞掂，仲可以嵌入 PartnerStack 推薦連結，完全 $0 伺服器費！"
-        },
-        {
-          "agent": "marketing",
-          "name": "Grey Grey",
-          "text": "Earl Earl 呢個網頁正！我即刻去 Dev.to 同 Reddit 出文分享，用免費 SEO 吸引開發者入黎用。標題寫「5個免費 AI 開發神器」，吸精又容易引流！"
-        },
-        {
-          "agent": "qa",
-          "name": "Holiday",
-          "text": "好，聽落可行。審查完畢：零額外成本、無伺服器開支、SEO 自然引流。我哋全力鎖定呢套方案，馬上交俾 Fulvia 老闆批核開工！"
-        }
-      ]
     }
   ],
   "approvals": [
+    {
+      "id": 122,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "歐美微工具零成本量產方案",
+      "desc": "利用GitHub Pages免費架設三大Freelancer微工具，零成本結合社群SEO引流賺取被動收益。"
+    },
     {
       "id": 121,
       "agentId": "strategy",
@@ -310,14 +318,6 @@
       "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
       "title": "零成本歐美微工具方案",
       "desc": "開發三款Freelancer免費前端工具，結合GitHub與社群SEO零成本引流。"
-    },
-    {
-      "id": 117,
-      "agentId": "strategy",
-      "deptLabel": "Marcus · 策略部",
-      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
-      "title": "ADHD新年衝動理財計算機",
-      "desc": "利用GitHub Pages與SEO零成本開發ADHD理財工具，精準導流高佣金產品。"
     }
   ],
   "sparkData": [
