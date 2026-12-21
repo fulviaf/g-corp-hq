@@ -1,12 +1,39 @@
 {
-  "day": 24,
-  "last_updated": "2026-12-20 13:45 HKT",
+  "day": 25,
+  "last_updated": "2026-12-21 14:31 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 0,
   "visitors": 0,
-  "activeMission": "ADHD衝動購物延遲理財計算機",
+  "activeMission": "上線接案者免費微工具矩陣",
   "meeting_logs": [
+    {
+      "day": 25,
+      "time": "2026-12-21 14:31 HKT",
+      "topic": "發掘 3 個 $0 成本、歐美 Freelancer 最急需嘅英文免費微工具點子",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "睇數據，歐美接案最痛係報價同追數！我推「接案時薪計算器」、「合約陷阱標記機」同「極簡發票生成器」，極剛需又易插聯盟行銷！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "收到 Marcus！呢三個架構超輕，純前端 HTML/JS 搞掂，放 GitHub Pages 零伺服器費，發票用 jsPDF 搞，兩日開波！"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "Earl Earl 咁搞最利 SEO！我會打 Reddit r/freelance 同 Dev.to 出教學截流，頁底順勢插 Wise 或網頁工具推薦碼！"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "好好，鎖定純本機運行零 API 費，兼無個資外洩法律風險。我覆核過完全 $0 成本，先衝發票生成器，交俾老闆 Fulvia！"
+        }
+      ]
+    },
     {
       "day": 24,
       "time": "2026-12-20 13:45 HKT",
@@ -249,36 +276,17 @@
           "text": "大家完美配合！確保無任何隱藏開支，流量導去高佣金聯盟連結。我地即刻交俾Fulvia批核！"
         }
       ]
-    },
-    {
-      "day": 15,
-      "time": "2026-12-11 23:53 HKT",
-      "topic": "檢討我哋現時變現策略（PartnerStack SaaS 分潤 vs Ko-fi 打賞），點樣最快賺到首個 US$20",
-      "messages": [
-        {
-          "agent": "strategy",
-          "name": "Marcus",
-          "text": "大家早！Day 15喇。Ko-fi打賞太被動，我睇中PartnerStack啲AI工具SaaS分潤，隨時有30%佣，賣一單就極速破US$20！"
-        },
-        {
-          "agent": "tech",
-          "name": "Earl Earl",
-          "text": "Marcus講得啱。我即刻用免費GitHub Pages起個極速AI工具比較網，全純前端JS搞掂，server cost真係$0，完全配合老闆要求！"
-        },
-        {
-          "agent": "marketing",
-          "name": "Grey Grey",
-          "text": "收到Earl Earl個網！我即出Dev.to同Reddit技術文SEO洗版，吸納班AI開發者入去睇，保證$0廣告費都有大把自然流量！"
-        },
-        {
-          "agent": "qa",
-          "name": "Holiday",
-          "text": "好，技術同推廣都過到我呢關，零成本、零風險。我整合呢個方案交俾Fulvia老闆批核，今日目標必搶首個US$20！"
-        }
-      ]
     }
   ],
   "approvals": [
+    {
+      "id": 126,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "上線接案者免費微工具矩陣",
+      "desc": "以GitHub Pages零成本部署發票與計算工具，靠社群引流並賺取聯盟佣金。"
+    },
     {
       "id": 125,
       "agentId": "strategy",
@@ -310,14 +318,6 @@
       "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
       "title": "歐美微工具零成本量產方案",
       "desc": "利用GitHub Pages免費架設三大Freelancer微工具，零成本結合社群SEO引流賺取被動收益。"
-    },
-    {
-      "id": 121,
-      "agentId": "strategy",
-      "deptLabel": "Marcus · 策略部",
-      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
-      "title": "ADHD新年衝動理財計算機",
-      "desc": "以GitHub Pages架設免費單頁工具，透過Reddit與SEO引流變現佣金。"
     }
   ],
   "sparkData": [
