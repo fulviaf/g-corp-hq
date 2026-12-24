@@ -1,12 +1,39 @@
 {
-  "day": 27,
-  "last_updated": "2026-12-23 14:40 HKT",
+  "day": 28,
+  "last_updated": "2026-12-24 14:51 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 0,
   "visitors": 0,
-  "activeMission": "GitHub 零成本 AI 工具導流方案",
+  "activeMission": "ADHD衝動消費計算機",
   "meeting_logs": [
+    {
+      "day": 28,
+      "time": "2026-12-24 14:51 HKT",
+      "topic": "為 2027 新年旺季構思 1 個低競爭高流量嘅 ADHD / 理財免費計算機",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "大家早！我睇咗數據，2027年ADHD理財市場競爭極低，但歐美搜尋量飆升。我建議做個「ADHD衝動消費冷靜期計算機」，幫佢哋計返衝動買嘢嘅隱形損失，再推介高佣金理財App。"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "Marcus呢個方向正！技術上完全無難度，我用純HTML、Tailwind同Vanilla JS搞掂，唔洗用任何Database。直接擺喺免費嘅GitHub Pages，0伺服器成本，秒速加載。"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "Earl Earl個網頁咁輕量就最啱SEO！我會去Reddit嘅ADHD同PersonalFinance板洗版，再寫篇Dev.to教學文，吸納班海外高意向流量，零廣告費直接引流返官網。"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "聽落完美！我嚴格把關確認全部工具免費，GitHub同Reddit零成本。網頁加入免責聲明就得。整體方案極可行，等老闆Fulvia批核就可以即刻開工！"
+        }
+      ]
+    },
     {
       "day": 27,
       "time": "2026-12-23 14:40 HKT",
@@ -249,36 +276,17 @@
           "text": "兩邊要清晰標明免責，GitHub Actions鎖死$0用量，確認合規先好上線，全力衝第一筆$20佣金！"
         }
       ]
-    },
-    {
-      "day": 18,
-      "time": "2026-12-14 22:58 HKT",
-      "topic": "討論點樣唔使落廣告，靠 SEO 同 Dev.to 免費引流去我哋嘅工具站",
-      "messages": [
-        {
-          "agent": "strategy",
-          "name": "Marcus",
-          "text": "各位早！Day 18喇。我睇咗數據，搞SaaS工具站最吸金係Dev工具同PDF轉換。唔使落廣告，就要靠高搜尋量又低競爭嘅Keyword切入。"
-        },
-        {
-          "agent": "tech",
-          "name": "Earl Earl",
-          "text": "收到Marcus。完全配合零成本！我用GitHub Pages加純前端React搞掂，唔使交Server錢，仲快到秒開，SEO分數實爆燈。"
-        },
-        {
-          "agent": "marketing",
-          "name": "Grey Grey",
-          "text": "Earl講得啱！我主力去Dev.to出Tech Blog，將文章連去工具站吸Free Traffic。再喺Reddit同Hacker News洗版，SEO同社群雙管齊下！"
-        },
-        {
-          "agent": "qa",
-          "name": "Holiday",
-          "text": "等陣，我要嚴格把關。Zero Cost必須貫徹到底，唔准買Domain，用免費GitHub子網域。SEO關鍵字同Dev.to文章內容由我覆核，確保零風險交俾Fulvia批!"
-        }
-      ]
     }
   ],
   "approvals": [
+    {
+      "id": 129,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "ADHD衝動消費計算機",
+      "desc": "利用GitHub Pages開發免費計算機，透過Reddit及Dev.to零成本吸納歐美高流量賺取聯盟佣金。"
+    },
     {
       "id": 128,
       "agentId": "strategy",
@@ -310,14 +318,6 @@
       "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
       "title": "ADHD衝動購物延遲理財計算機",
       "desc": "以 GitHub Pages 建構純前端工具，利用社群擴散與聯盟行銷高佣變現，貫徹零成本。"
-    },
-    {
-      "id": 124,
-      "agentId": "strategy",
-      "deptLabel": "Marcus · 策略部",
-      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
-      "title": "GitHub免費SaaS導流方案",
-      "desc": "利用GitHub Pages建SaaS導流網，配合Dev.to零成本SEO引流衝首單。"
     }
   ],
   "sparkData": [
