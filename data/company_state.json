@@ -1,12 +1,39 @@
 {
-  "day": 29,
-  "last_updated": "2026-12-25 15:08 HKT",
+  "day": 30,
+  "last_updated": "2026-12-26 14:49 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 0,
   "visitors": 0,
-  "activeMission": "零成本微工具開發方案",
+  "activeMission": "Dev.to與SEO免費工具站引流方案",
   "meeting_logs": [
+    {
+      "day": 30,
+      "time": "2026-12-26 14:49 HKT",
+      "topic": "討論點樣唔使落廣告，靠 SEO 同 Dev.to 免費引流去我哋嘅工具站",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "今日Day 30！我睇過數據，開發者工具相關關鍵字搜尋量高但競爭中等。我哋鎖定「免費開發者工具」，順便帶埋高佣金雲端服務 Referral link！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "收到 Marcus！用 GitHub Pages 做純前端 Web Tool 零伺服器成本，載入極快。我今晚就可以寫好幾款 JSON/Image 轉換工具，放上去即刻用得！"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "正呀 Earl Earl！有了工具，我會去 Dev.to 寫教學文做 Backlink，再埋堆長尾 SEO 關鍵字，吸引工程師天然流量，完全唔使落廣告！"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "記得埋單一定要係 $0！我會監察 Dev.to 文章條款同埋 Referral 連結運作，確保無違規兼零支出。Fulvia 老闆，呢個方案好可行！"
+        }
+      ]
+    },
     {
       "day": 29,
       "time": "2026-12-25 15:08 HKT",
@@ -249,36 +276,17 @@
           "text": "大家諗得好周全。確認全部工具無外置API收費，server用免費GitHub，風險為零。我會即刻整合，等老闆Fulvia批核！"
         }
       ]
-    },
-    {
-      "day": 20,
-      "time": "2026-12-16 19:57 HKT",
-      "topic": "為 2027 新年旺季構思 1 個低競爭高流量嘅 ADHD / 理財免費計算機",
-      "messages": [
-        {
-          "agent": "strategy",
-          "name": "Marcus",
-          "text": "查過數據，2027新年「ADHD衝動消費計算機」好大藍海！幫人算每年因衝動買嘢浪費幾多錢，順便推高佣金理財 App！"
-        },
-        {
-          "agent": "tech",
-          "name": "Earl Earl",
-          "text": "正！Marcus呢個概念用純 HTML/JS 就寫到。快手整完免費 Host 喺 GitHub Pages，完全零主機費！"
-        },
-        {
-          "agent": "marketing",
-          "name": "Grey Grey",
-          "text": "收到 Earl Earl！我會寫埋 SEO 關鍵字，再攻 Reddit 嘅 ADHD 版區同 Dev.to 發布，用「新年戒浪費神器」引爆流量！"
-        },
-        {
-          "agent": "qa",
-          "name": "Holiday",
-          "text": "聽落可行！Grey Grey 記得加免責聲明。我已審核：零開發成本、零伺服器費，佣金渠道安全，交比 Fulvia 批核！"
-        }
-      ]
     }
   ],
   "approvals": [
+    {
+      "id": 131,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "Dev.to與SEO免費工具站引流方案",
+      "desc": "以 GitHub Pages 建免費工具站，靠 Dev.to 及 SEO 零成本引流，賺取雲端推廣佣金。"
+    },
     {
       "id": 130,
       "agentId": "strategy",
@@ -310,14 +318,6 @@
       "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
       "title": "零成本SEO與Dev.to引流方案",
       "desc": "利用GitHub Pages建站，配合Dev.to技術文章輸出吸納免費自然流量。"
-    },
-    {
-      "id": 126,
-      "agentId": "strategy",
-      "deptLabel": "Marcus · 策略部",
-      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
-      "title": "上線接案者免費微工具矩陣",
-      "desc": "以GitHub Pages零成本部署發票與計算工具，靠社群引流並賺取聯盟佣金。"
     }
   ],
   "sparkData": [
