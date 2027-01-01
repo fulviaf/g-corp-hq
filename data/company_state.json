@@ -1,12 +1,39 @@
 {
-  "day": 35,
-  "last_updated": "2026-12-31 15:29 HKT",
+  "day": 36,
+  "last_updated": "2027-01-01 15:43 HKT",
   "revenue": 0.0,
   "goal": 20.0,
   "toolsCount": 0,
   "visitors": 0,
-  "activeMission": "零成本 SaaS 分潤速賺 20 美元方案",
+  "activeMission": "ADHD衝動消費計算機",
   "meeting_logs": [
+    {
+      "day": 36,
+      "time": "2027-01-01 15:43 HKT",
+      "topic": "為 2027 新年旺季構思 1 個低競爭高流量嘅 ADHD / 理財免費計算機",
+      "messages": [
+        {
+          "agent": "strategy",
+          "name": "Marcus",
+          "text": "大家早！我睇咗2027年數據，ADHD加理財係藍海！好多人搵唔到錢係因為衝動消費，推個「ADHD衝動消費冷卻計算機」包高佣金理財聯盟，實掂！"
+        },
+        {
+          "agent": "tech",
+          "name": "Earl Earl",
+          "text": "Marcus呢個方向正！技術上完全零難度，我用純JS寫，放喺免費GitHub Pages，唔使買Server，連API都唔使，0蚊成本秒搞掂。"
+        },
+        {
+          "agent": "marketing",
+          "name": "Grey Grey",
+          "text": "正呀Earl Earl！SEO方面我主攻「ADHD financial planner」，順便去Reddit同Dev.to發文，靠自然流量同迷因引流，完全0蚊廣告費搞掂！"
+        },
+        {
+          "agent": "qa",
+          "name": "Holiday",
+          "text": "聽落完美！財務風險為零，私隱條款做好就得。Fulvia老細一定鐘意，我地即刻開工！"
+        }
+      ]
+    },
     {
       "day": 35,
       "time": "2026-12-31 15:29 HKT",
@@ -249,36 +276,17 @@
           "text": "好，風險歸零！限時 48 小時內上線，不花 Fulvia 一毫子。方案完美，即刻提交 CEO 批核！"
         }
       ]
-    },
-    {
-      "day": 26,
-      "time": "2026-12-22 15:07 HKT",
-      "topic": "討論點樣唔使落廣告，靠 SEO 同 Dev.to 免費引流去我哋嘅工具站",
-      "messages": [
-        {
-          "agent": "strategy",
-          "name": "Marcus",
-          "text": "大家早！Day 26喇。我睇咗數據，搞工具站做SEO最吸金。關鍵字要揀搜尋量高但競爭細嘅Niche，引到高佣金聯盟連結，正。"
-        },
-        {
-          "agent": "tech",
-          "name": "Earl Earl",
-          "text": "Marcus講得啱。既然零成本，我可以用GitHub Pages加純前端React搞掂，唔洗server費，載入快又迎合SEO要求。"
-        },
-        {
-          "agent": "marketing",
-          "name": "Grey Grey",
-          "text": "Earl technical好穩陣！我主力喺Dev.to同Reddit出技術文，分享開發工具心得，狂擺GitHub鏈接導流返去，SEO自然升。"
-        },
-        {
-          "agent": "qa",
-          "name": "Holiday",
-          "text": "完美！全靠免費資源運作。我即刻批準呢套零成本SEO組合拳，今日之內交俾Fulvia老闆批核開工！"
-        }
-      ]
     }
   ],
   "approvals": [
+    {
+      "id": 137,
+      "agentId": "strategy",
+      "deptLabel": "Marcus · 策略部",
+      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
+      "title": "ADHD衝動消費計算機",
+      "desc": "利用GitHub Pages免費架設，透過SEO與社群零成本引流，賺取高佣金理財聯盟收益。"
+    },
     {
       "id": 136,
       "agentId": "strategy",
@@ -310,14 +318,6 @@
       "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
       "title": "ADHD衝動購物延遲計算機",
       "desc": "以純前端工具切入ADHD理財藍海，部署GitHub Pages零成本，嵌入高佣理財產品導流。"
-    },
-    {
-      "id": 132,
-      "agentId": "strategy",
-      "deptLabel": "Marcus · 策略部",
-      "badgeCls": "bg-amber-500/20 text-amber-300 border-amber-400/40",
-      "title": "免費AI提示詞工具包變現方案",
-      "desc": "利用GitHub Pages架設免費工具，配合Dev.to零成本引流，衝擊首個US$20！"
     }
   ],
   "sparkData": [
